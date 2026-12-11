@@ -1,0 +1,81 @@
+import type { StaticImageData } from "next/image";
+import collares from "@/assets/photos/luz-hombro.jpg";
+import aretes from "@/assets/photos/perfil.jpg";
+import pulseras from "@/assets/photos/p-brazalete.jpg";
+import anillos from "@/assets/photos/manos.jpg";
+import sets from "@/assets/photos/s-seda.jpg";
+import especiales from "@/assets/photos/e-flor-2.jpg";
+
+export type CategorySlug =
+  | "collares"
+  | "aretes"
+  | "pulseras"
+  | "anillos"
+  | "sets"
+  | "especiales";
+
+/** Talla de gema con la que se recorta la fotografía de cada categoría. */
+export type GemCut = "pera" | "marquesa" | "oval" | "brillante" | "esmeralda" | "corazon";
+
+export interface Category {
+  slug: CategorySlug;
+  name: string;
+  intro: string;
+  image: StaticImageData;
+  /** Encuadre de la foto dentro de la talla (object-position). */
+  focus: string;
+  cut: GemCut;
+}
+
+export const categories: Category[] = [
+  {
+    slug: "collares",
+    name: "Collares",
+    intro: "Cadenas, colgantes y capas que enmarcan el rostro.",
+    image: collares,
+    focus: "32% 92%",
+    cut: "pera",
+  },
+  {
+    slug: "aretes",
+    name: "Aretes",
+    intro: "Argollas y piezas colgantes que siguen cada gesto.",
+    image: aretes,
+    focus: "30% 36%",
+    cut: "marquesa",
+  },
+  {
+    slug: "pulseras",
+    name: "Pulseras",
+    intro: "Brazaletes y pulseras para llevar solas o juntas.",
+    image: pulseras,
+    focus: "60% 80%",
+    cut: "oval",
+  },
+  {
+    slug: "anillos",
+    name: "Anillos",
+    intro: "Un detalle pequeño que no te quitas en todo el día.",
+    image: anillos,
+    focus: "50% 45%",
+    cut: "brillante",
+  },
+  {
+    slug: "sets",
+    name: "Sets y conjuntos",
+    intro: "Piezas elegidas para ir juntas, listas para regalar.",
+    image: sets,
+    focus: "70% 55%",
+    cut: "esmeralda",
+  },
+  {
+    slug: "especiales",
+    name: "Colecciones especiales",
+    intro: "Corazones, color y piezas con un motivo propio.",
+    image: especiales,
+    focus: "48% 60%",
+    cut: "corazon",
+  },
+];
+
+export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);

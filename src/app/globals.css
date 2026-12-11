@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ Tokens */
+@theme {
+  /* Manual de marca */
+  --color-rosa: #de889d;
+  --color-rosa-suave: #e5b2bc;
+  --color-rubor: #f8e7eb;
+  --color-blanco: #ffffff;
+  /* Neutros y metal de apoyo */
+  --color-marfil: #fcf9f6;
+  --color-champagne: #ece2d6;
+  --color-oro: #b4935a;
+  /* Tinta: rosa de la marca llevado casi a negro, para texto legible */
+  --color-tinta: #3a2129;
+  --color-tinta-suave: #6d525b;
+  --color-rosa-hondo: #9c4560;
+
+  --font-display: var(--font-italiana), "Didot", "Bodoni MT", serif;
+  --font-sans: var(--font-urbanist), "Segoe UI", sans-serif;
+  --font-script: var(--font-firma), cursive;
+
+  --ease-seda: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-telon: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* -------------------------------------------------------------------- Base */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-marfil);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    /* Refuerza los trazos finos de Italiana, que se pierden en cuerpos pequeños */
+    -webkit-text-stroke: 0.3px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  a,
+  select,
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--color-rosa-suave);
+    color: var(--color-tinta);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+/* -------------------------------------------------------------- Utilidades */
+@utility contenedor {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility titular-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.4vw, 6.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+@utility titular-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, min(5.6vw, 11svh), 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+@utility titular-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.8vw, 4.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+}
+
+@utility titular-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.15;
+}
+
+/* ------------------------------------------------------------- Componentes */
+@layer components {
+  /* Botón con las esquinas cortadas, como una gema de talla esmeralda */
+  .btn {
+    --corte: 0.6rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-align: center;
+    overflow: hidden;
+    clip-path: polygon(
+      var(--corte) 0,
+      calc(100% - var(--corte)) 0,
+      100% var(--corte),
+      100% calc(100% - var(--corte)),
+      calc(100% - var(--corte)) 100%,
+      var(--corte) 100%,
+      0 calc(100% - var(--corte)),
+      0 var(--corte)
+    );
+    transition:
+      background-color 0.5s var(--ease-seda),
+      color 0.5s var(--ease-seda);
+  }
+  /* Destello que cruza la pieza al pasar el cursor */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.55) 50%, transparent 60%);
+    translate: -110% 0;
+    pointer-events: none;
+  }
+  .btn:focus-visible {
+    outline-offset: -6px;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+  }
+  .btn-rosa {
+    background: var(--color-rosa);
+    color: var(--color-tinta);
+  }
+  .btn-tinta {
+    background: var(--color-tinta);
+    color: var(--color-blanco);
+  }
+  .btn-claro {
+    background: var(--color-rubor);
+    color: var(--color-tinta);
+  }
+
+  /* Enlace con subrayado que se redibuja */
+  .enlace {
+    display: inline-block;
+    padding-block: 0.35rem;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.2rem) / 100% 1px no-repeat;
+    transition: background-size 0.6s var(--ease-seda);
+  }
+
+  .campo {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-tinta) 55%, transparent);
+    background: transparent;
+    padding: 0.7rem 0;
+    font-size: 1.0625rem;
+    color: var(--color-tinta);
+    border-radius: 0;
+    transition: border-color 0.3s;
+  }
+  .campo::placeholder {
+    color: var(--color-tinta-suave);
+  }
+  .campo:focus {
+    outline: none;
+    border-color: var(--color-rosa-hondo);
+    box-shadow: 0 1px 0 var(--color-rosa-hondo);
+  }
+  .campo[aria-invalid="true"] {
+    border-color: #a3213f;
+  }
+}
+
+@media (hover: hover) {
+  .btn:hover::after {
+    translate: 110% 0;
+    transition: translate 0.9s var(--ease-seda);
+  }
+  .btn-rosa:hover {
+    background: var(--color-rosa-suave);
+  }
+  .btn-tinta:hover {
+    background: #55333e;
+  }
+  .btn-claro:hover {
+    background: var(--color-rosa-suave);
+  }
+  .enlace:hover {
+    background-size: 0% 1px;
+    background-position: 100% calc(100% - 0.2rem);
+  }
+}
+
+/* ------------------------------------------------- Entrada cinematográfica */
+/* --t marca cuándo se abre el telón. Si ya se vio en esta sesión, vale 0. */
+:root {
+  --t: 1.55s;
+}
+:root[data-telon="visto"] {
+  --t: 0.1s;
+}
+:root[data-telon="visto"] .telon {
+  display: none;
+}
+
+.telon {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--color-rosa);
+  color: #fff;
+  pointer-events: none;
+  animation: telon-abre 1.1s var(--ease-telon) var(--t) both;
+}
+.telon .letra {
+  animation: letra-sube 0.95s var(--ease-seda) calc(0.1s + var(--i) * 0.045s) both;
+}
+.telon .joyeria {
+  animation: aparece 0.8s ease-out 0.75s both;
+}
+@keyframes telon-abre {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes letra-sube {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-foto {
+  animation: hero-acerca 3.2s var(--ease-seda) calc(var(--t) + 0.05s) both;
+}
+@keyframes hero-acerca {
+  from {
+    scale: 1.22;
+  }
+}
+/* Movimiento de cámara lento y continuo */
+.hero-camara {
+  animation: camara 26s ease-in-out calc(var(--t) + 3s) infinite alternate;
+}
+@keyframes camara {
+  to {
+    transform: scale(1.07) translate(-1.2%, -1%);
+  }
+}
+.hero-linea {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.14em;
+  margin-top: -0.14em;
+}
+.hero-linea > span {
+  display: block;
+  animation: linea-sube 1.3s var(--ease-seda) calc(var(--t) + 0.45s + var(--i) * 0.12s) both;
+}
+@keyframes linea-sube {
+  from {
+    transform: translateY(112%);
+  }
+}
+.hero-aparece {
+  animation: aparece 1.2s ease-out calc(var(--t) + 1.05s + var(--i, 0) * 0.15s) both;
+}
+
+/* Indicador de desplazamiento: un destello recorre el hilo */
+.hilo {
+  position: relative;
+  width: 1px;
+  height: 4.5rem;
+  background: rgb(255 255 255 / 0.4);
+}
+.hilo > svg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  animation: hilo-baja 2.8s var(--ease-telon) infinite;
+}
+@keyframes hilo-baja {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ Paneles modales */
+.panel {
+  position: fixed;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  color: var(--color-tinta);
+  background: var(--color-marfil);
+  overscroll-behavior: contain;
+  transition:
+    transform 0.65s var(--ease-seda),
+    opacity 0.4s ease,
+    overlay 0.65s allow-discrete,
+    display 0.65s allow-discrete;
+}
+.panel::backdrop {
+  background: rgb(58 33 41 / 0);
+  transition:
+    background-color 0.5s,
+    overlay 0.65s allow-discrete,
+    display 0.65s allow-discrete;
+}
+.panel[open]::backdrop {
+  background: rgb(58 33 41 / 0.42);
+}
+@starting-style {
+  .panel[open]::backdrop {
+    background: rgb(58 33 41 / 0);
+  }
+}
+.panel-derecha {
+  inset: 0 0 0 auto;
+  width: min(100vw, 29rem);
+  height: 100dvh;
+  transform: translateX(100%);
+}
+.panel-izquierda {
+  inset: 0 auto 0 0;
+  width: min(100vw, 30rem);
+  height: 100dvh;
+  transform: translateX(-100%);
+}
+.panel-arriba {
+  inset: 0 0 auto 0;
+  width: 100vw;
+  max-height: 100dvh;
+  transform: translateY(-100%);
+}
+.panel[open] {
+  transform: none;
+}
+@starting-style {
+  .panel-derecha[open] {
+    transform: translateX(100%);
+  }
+  .panel-izquierda[open] {
+    transform: translateX(-100%);
+  }
+  .panel-arriba[open] {
+    transform: translateY(-100%);
+  }
+}
+.panel[open] .escalona {
+  animation: escalona 0.8s var(--ease-seda) calc(0.12s + var(--i, 0) * 0.05s) both;
+}
+@keyframes escalona {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+/* ------------------------------------------------------- Tallas de gema */
+.faceta {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.55;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s var(--ease-telon);
+}
+.group:focus-visible .faceta {
+  stroke-dashoffset: 0;
+}
+@media (hover: hover) {
+  .group:hover .faceta {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ------------------------------------------------------ Transiciones de vista */
+::view-transition-group(.joya) {
+  animation-duration: 0.65s;
+  animation-timing-function: var(--ease-seda);
+}
+::view-transition-group(.pieza) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-seda);
+}
+::view-transition-old(.pagina) {
+  animation: aparece 0.2s ease-in reverse both;
+}
+::view-transition-new(.pagina) {
+  animation: aparece 0.5s ease-out 0.12s both;
+}
+
+/* --------------------------------------------------- Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .telon {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-revela] {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}
