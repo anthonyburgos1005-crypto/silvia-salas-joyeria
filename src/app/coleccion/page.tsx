@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Colección de joyas",
   description:
-    "Collares, aretes, pulseras, anillos y conjuntos de Silvia Salas Joyería. Elige tus piezas y haz tu pedido por WhatsApp.",
+    "Anillos, charms, pulseras, aretes, collares, conjuntos y piezas para varón de Silvia Salas Joyería. Elige tus piezas y haz tu pedido por WhatsApp.",
   alternates: { canonical: `${site.url}/coleccion` },
 };
 

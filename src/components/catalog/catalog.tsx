@@ -1,20 +1,17 @@
 "use client";
 
-import { useDeferredValue, useState } from "react";
+import { useDeferredValue, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePath } from "@/lib/use-path";
 import { motion } from "motion/react";
 import { SearchIcon } from "@/components/brand/icons";
 import { Headline } from "@/components/ui/reveal";
-import { categories, getCategory } from "@/data/categories";
+import { categories, getCategory, getType } from "@/data/categories";
 import { products, type Product } from "@/data/products";
-import { disenosCollar } from "@/data/collares";
-import { cierres, disenos, getCierre } from "@/data/pulseras";
-import { disenosSet } from "@/data/sets";
 import { searchProducts } from "@/lib/search";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
-import { DesignSections } from "./design-sections";
 import { ProductGrid } from "./product-grid";
+import { TypeSections } from "./type-sections";
 
 const filters = [
   { href: "/coleccion", label: "Todas" },
@@ -44,11 +41,18 @@ export function Catalog() {
   const [order, setOrder] = useState<Order>("sugerido");
   const deferred = useDeferredValue(query);
   const [, , slug = "", sub] = pathname.split("/");
+  const filterBar = useRef<HTMLElement>(null);
+  // En el celular la fila de categorías se desliza: la elegida queda siempre a la vista.
+  useEffect(() => {
+    const bar = filterBar.current;
+    const current = bar?.querySelector<HTMLElement>("[aria-current=page]");
+    if (bar && current) bar.scrollTo({ left: current.offsetLeft - (bar.clientWidth - current.offsetWidth) / 2, behavior: "smooth" });
+  }, [slug]);
   const category = getCategory(slug);
-  const cierre = slug === "pulseras" ? getCierre(sub) : undefined;
+  const type = getType(category, sub);
   const pool = deferred.trim() ? searchProducts(deferred) : products;
   const matching = pool.filter(
-    (p) => (!category || p.category === category.slug) && (!cierre || p.fit === cierre.fit),
+    (p) => (!category || p.category === category.slug) && (!type || p.type === type.slug),
   );
   const { compare } = orders[order];
   const visible = compare ? [...matching].sort(compare) : matching;
@@ -59,17 +63,17 @@ export function Catalog() {
         <Headline
           key={pathname}
           as="h1"
-          lines={cierre ? [cierre.title] : category ? [category.name] : ["PIEZAS QUE", "CUENTAN HISTORIAS."]}
+          lines={type ? [type.title] : category ? [category.name] : ["PIEZAS QUE", "CUENTAN HISTORIAS."]}
           className="titular-xl"
         />
         <p className="mt-6 max-w-lg text-lg lg:text-xl">
-          {cierre?.intro ??
+          {type?.intro ??
             category?.intro ?? "Descubre nuestra selección de joyas diseñadas para acompañarte en cada momento."}
         </p>
       </header>
 
-      <div className="mt-14 flex flex-col gap-6 lg:mt-20 lg:flex-row lg:items-end lg:justify-between">
-        <nav aria-label="Filtrar por categoría" className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:px-0">
+      <div className="mt-14 flex flex-col gap-6 lg:mt-20 2xl:flex-row 2xl:items-end 2xl:justify-between">
+        <nav ref={filterBar} aria-label="Filtrar por categoría" className="relative -mx-5 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:px-0">
           <ul className="flex gap-7 whitespace-nowrap">
             {filters.map(({ href, label }) => {
               const current = href === "/coleccion" ? pathname === href : pathname.startsWith(href);
@@ -127,20 +131,8 @@ export function Catalog() {
         {visible.length === 1 ? "1 pieza" : `${visible.length} piezas`}
       </p>
 
-      {slug === "pulseras" && visible.length > 0 ? (
-        <DesignSections
-          products={visible}
-          designs={disenos}
-          noun={["pulsera", "pulseras"]}
-          tabs={[
-            { href: "/coleccion/pulseras", label: "Todas", current: !cierre },
-            ...cierres.map((c) => ({ href: `/coleccion/pulseras/${c.slug}`, label: c.label, current: c === cierre })),
-          ]}
-        />
-      ) : slug === "collares" && visible.length > 0 ? (
-        <DesignSections products={visible} designs={disenosCollar} noun={["pieza", "piezas"]} />
-      ) : slug === "sets" && visible.length > 0 ? (
-        <DesignSections products={visible} designs={disenosSet} noun={["set", "sets"]} />
+      {category && (visible.length > 0 || !deferred.trim()) ? (
+        <TypeSections category={category} current={type} products={visible} gridKey={pathname + deferred + order} />
       ) : visible.length === 0 ? (
         <div className="py-28">
           <p className="max-w-xl font-display text-3xl leading-snug">Ninguna pieza coincide con «{deferred}».</p>

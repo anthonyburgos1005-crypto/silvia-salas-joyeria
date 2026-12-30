@@ -7,7 +7,6 @@ import { HeartMark, Logo } from "@/components/brand/logo";
 import { CloseIcon, HeartIcon, InstagramIcon, WhatsAppIcon } from "@/components/brand/icons";
 import { Sheet } from "@/components/ui/sheet";
 import { categories } from "@/data/categories";
-import { cierres } from "@/data/pulseras";
 import { site } from "@/data/site";
 import { closePanel, openPanel, useFavorites, usePanel } from "@/lib/store";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
@@ -15,13 +14,7 @@ import { messages, whatsappUrl } from "@/lib/whatsapp";
 const links = [
   { href: "/", label: "Inicio", nested: false },
   { href: "/coleccion", label: "Colección", nested: false },
-  ...categories.flatMap((c) => [
-    { href: `/coleccion/${c.slug}`, label: c.name, nested: true },
-    ...(c.slug === "collares" ? [{ href: "/coleccion/collares#gargantillas", label: "Gargantillas", nested: true }] : []),
-    ...(c.slug === "pulseras"
-      ? cierres.map((x) => ({ href: `/coleccion/pulseras/${x.slug}`, label: x.title, nested: true }))
-      : []),
-  ]),
+  ...categories.map((c) => ({ href: `/coleccion/${c.slug}`, label: c.name, nested: true })),
   { href: "/nosotros", label: "Nosotros", nested: false },
   { href: "/contacto", label: "Contacto", nested: false },
 ];

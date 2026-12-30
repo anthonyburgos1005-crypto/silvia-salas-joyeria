@@ -20,25 +20,21 @@ Lo usan el SEO, el sitemap y los enlaces a joyas de los mensajes de WhatsApp.
 | Quiero cambiar… | Archivo |
 | --- | --- |
 | WhatsApp, Instagram, Facebook, descripción | `src/data/site.ts` |
-| Pulseras: nombre, precio, cierre y diseño | `src/data/pulseras.ts` y las fotos en `public/pulseras/` |
-| Collares: nombre, precio y diseño | `src/data/collares.ts` y las fotos en `public/collares/` |
-| Sets: nombre, precio y opciones | `src/data/sets.ts` y las fotos en `public/sets/` |
-| Otras joyas (de muestra) | `src/data/products.ts` |
-| Categorías y sus fotos | `src/data/categories.ts` |
-| Piezas destacadas del inicio | `src/components/home/featured.tsx` |
+| Joyas: nombre, categoría, precio y modelos | `src/data/joyas.ts` y las fotos en `public/joyas/` |
+| Categorías y sus apartados | `src/data/categories.ts` |
+| Piezas destacadas del inicio | `src/data/portada.ts` |
 | Políticas | `src/app/politicas/` |
 | Colores y tipografías | `src/app/globals.css` y `src/app/layout.tsx` |
 
 ### Añadir una joya
 
-1. Copia sus fotos en `src/assets/photos/` (verticales 4:5, de unos 1500 px de ancho).
-2. Impórtalas en `src/data/products.ts` y añade un bloque a `products`.
-3. `price` es un número en soles (`129.9`) o `null` para mostrar «Precio a consultar».
+1. Copia su foto en `public/joyas/` con un código nuevo (`251.jpg`, vertical 4:5, 1200 × 1500).
+2. Copia un bloque de `src/data/joyas.ts` y cambia sus datos.
+3. `precio` es un número en soles (`129.9`); sin él se muestra «Precio a consultar».
 
 ## Pendiente antes de publicar
 
-- **Catálogo de muestra.** Las pulseras, los collares y los sets son reales. Los demás nombres, textos y fotos son de ejemplo. Esas fotos son de
-  Unsplash (licencia gratuita) y no corresponden a piezas de la marca: hay que sustituirlas.
+- **Fotos de ambiente.** Las de la portada, Nosotros y Contacto son de Unsplash (licencia gratuita).
 - **Precios y disponibilidad.** Todas las piezas figuran «a consultar».
 - **Tipografías.** El manual usa Qeilab y Cocogoose, que son de pago. Se usan Italiana y Urbanist, libres
   y cercanas. Con las licencias, se cambian en `src/app/layout.tsx`.

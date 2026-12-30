@@ -54,18 +54,18 @@ export function GemCuts() {
       </svg>
       <div className="contenedor">
         <Headline id="titulo-categorias" lines={["Cada joya tiene su forma de brillar"]} className="titular-lg max-w-3xl" />
-        <ul className="mt-16 grid grid-cols-2 items-end gap-x-6 gap-y-14 sm:grid-cols-3 lg:mt-24 lg:flex lg:justify-between lg:gap-4">
-          {categories.map((category) => {
+        <ul className="mt-16 grid grid-cols-2 items-end gap-x-6 gap-y-14 sm:grid-cols-3 lg:mt-24 lg:flex lg:flex-wrap lg:justify-center lg:gap-x-0 lg:gap-y-20">
+          {categories.filter((category) => category.image).map((category) => {
             const cut = cuts[category.cut];
             return (
-              <li key={category.slug}>
+              <li key={category.slug} className="lg:w-1/4">
                 <Link href={`/coleccion/${category.slug}`} className="group flex flex-col items-center text-center">
                   <span
                     className={`relative block transition-transform duration-[1.1s] ease-seda group-hover:scale-[1.05] ${cut.size}`}
                     style={{ clipPath: `url(#talla-${category.cut})` }}
                   >
                     <Image
-                      src={category.image}
+                      src={category.image!}
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 24vw, 60vw"

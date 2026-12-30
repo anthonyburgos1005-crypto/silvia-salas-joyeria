@@ -5,10 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePath } from "@/lib/use-path";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Logo } from "@/components/brand/logo";
+import { HeartMark, Logo } from "@/components/brand/logo";
 import { BagIcon, HeartIcon, MenuIcon, SearchIcon } from "@/components/brand/icons";
 import { categories } from "@/data/categories";
-import { cierres } from "@/data/pulseras";
 import { navLeft, navRight, type NavItem } from "@/data/nav";
 import { openPanel, useCart, useFavorites } from "@/lib/store";
 
@@ -110,7 +109,7 @@ export function Header() {
             transition={{ duration: 0.6, ease: SEDA }}
             className="absolute inset-x-0 top-full hidden bg-white xl:block"
           >
-            <ul className="contenedor grid grid-cols-6 gap-5 pt-4 pb-12">
+            <ul className="contenedor grid grid-cols-8 gap-5 pt-4 pb-12">
               {categories.map((category, i) => (
                 <motion.li
                   key={category.slug}
@@ -120,34 +119,37 @@ export function Header() {
                 >
                   <Link href={`/coleccion/${category.slug}`} className="group block">
                     <span className="relative block aspect-[3/4] overflow-hidden">
-                      <Image
-                        src={category.image}
-                        alt=""
-                        fill
-                        sizes="15vw"
-                        className="object-cover transition-transform duration-[1.4s] ease-seda group-hover:scale-105"
-                        style={{ objectPosition: category.focus }}
-                      />
+                      {category.image ? (
+                        <Image
+                          src={category.image}
+                          alt=""
+                          fill
+                          sizes="12vw"
+                          className="object-cover transition-transform duration-[1.4s] ease-seda group-hover:scale-105"
+                          style={{ objectPosition: category.focus }}
+                        />
+                      ) : (
+                        <span className="absolute inset-0 grid place-items-center bg-rubor">
+                          <HeartMark className="w-1/2 text-rosa" />
+                        </span>
+                      )}
                     </span>
                     <span className="mt-4 block font-display text-xl leading-tight">{category.name}</span>
                   </Link>
-                  {category.slug === "collares" && (
-                    <Link
-                      href="/coleccion/collares#gargantillas"
-                      onClick={close}
-                      className="mt-1 inline-block py-1 text-[0.9375rem] underline decoration-rosa underline-offset-4 hover:text-rosa-hondo"
-                    >
-                      Gargantillas
-                    </Link>
-                  )}
-                  {category.slug === "pulseras" && (
-                    <span className="mt-1 flex gap-4 text-[0.9375rem]">
-                      {cierres.map((c) => (
-                        <Link key={c.slug} href={`/coleccion/pulseras/${c.slug}`} className="py-1 underline decoration-rosa underline-offset-4 hover:text-rosa-hondo">
-                          {c.label}
-                        </Link>
+                  {category.types.length > 0 && (
+                    <ul className="mt-2 text-[0.9375rem]">
+                      {category.types.map((t) => (
+                        <li key={t.slug}>
+                          <Link
+                            href={`/coleccion/${category.slug}/${t.slug}`}
+                            onClick={close}
+                            className="block py-1 text-tinta-suave hover:text-tinta hover:underline hover:decoration-rosa hover:underline-offset-4"
+                          >
+                            {t.label}
+                          </Link>
+                        </li>
                       ))}
-                    </span>
+                    </ul>
                   )}
                 </motion.li>
               ))}

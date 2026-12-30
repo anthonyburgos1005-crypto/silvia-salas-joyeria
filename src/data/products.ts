@@ -1,38 +1,8 @@
 import type { StaticImageData } from "next/image";
-import type { CategorySlug } from "./categories";
-import { collares, disenosCollar, type DisenoCollar } from "./collares";
-import { disenos, pulseras, type Cierre, type Diseno } from "./pulseras";
-import { disenosSet, sets, type DisenoSet } from "./sets";
+import { getCategory, getType, type CategorySlug } from "./categories";
+import { joyas } from "./joyas";
 
-import aArgolla from "@/assets/photos/a-argolla.jpg";
-import aArgolla2 from "@/assets/photos/a-argolla-2.jpg";
-import aGota from "@/assets/photos/a-gota.jpg";
-import aGotaD from "@/assets/photos/a-gota-detalle.jpg";
-import aEslabon from "@/assets/photos/a-eslabon.jpg";
-import aEslabonD from "@/assets/photos/a-eslabon-detalle.jpg";
-import rEnlace from "@/assets/photos/r-enlace.jpg";
-import rEnlaceD from "@/assets/photos/r-enlace-detalle.jpg";
-import rBanda from "@/assets/photos/r-banda.jpg";
-import rBandaD from "@/assets/photos/r-banda-detalle.jpg";
-import rBrillo from "@/assets/photos/r-brillo.jpg";
-import rBrilloD from "@/assets/photos/r-brillo-detalle.jpg";
-import eCorazon from "@/assets/photos/e-corazon.jpg";
-import eCorazonD from "@/assets/photos/e-corazon-detalle.jpg";
-import eFlor from "@/assets/photos/e-flor-detalle.jpg";
-import eFlor2 from "@/assets/photos/e-flor-2.jpg";
-
-/**
- * CATÁLOGO
- * -------------------------------------------------------------------------
- * Las joyas reales están en pulseras.ts, collares.ts y sets.ts. Las piezas de este archivo son de
- * MUESTRA (nombres, textos y fotos de ejemplo): sustitúyelas por las reales.
- * Para añadir una joya, copia un bloque y cambia sus datos.
- *
- *  price         Número en soles (129.9) o `null` para mostrar «Precio a consultar».
- *  availability  "disponible" | "agotado" | "consultar"
- *  badge         "Nuevo" | "Destacado" (opcional)
- *  variants      Tallas, tonos… (opcional): { name: "Talla", options: ["12", "14"] }
- */
+/** Las joyas se editan en joyas.ts; las categorías, en categories.ts. */
 export interface ProductImage {
   src: StaticImageData;
   alt: string;
@@ -46,14 +16,12 @@ export interface Product {
   slug: string;
   name: string;
   category: CategorySlug;
+  /** Apartado dentro de la categoría: «promesa», «regulables»… */
+  type?: string;
   /** Código de la foto, para identificar la pieza en la tienda. */
   code?: string;
   /** Marca de la pieza cuando es de otra casa y es original. */
   brand?: string;
-  /** Solo pulseras: tipo de cierre. */
-  fit?: Cierre;
-  /** Pulseras, collares y sets: sección en la que aparecen. */
-  design?: Diseno | DisenoCollar | DisenoSet;
   summary: string;
   description: string;
   price: number | null;
@@ -63,138 +31,9 @@ export interface Product {
   images: ProductImage[];
 }
 
-const muestra: Product[] = [
-  {
-    slug: "aretes-lia",
-    name: "Aretes Lía",
-    category: "aretes",
-    summary: "Argollas pequeñas de acabado liso.",
-    description:
-      "La argolla de todos los días, con volumen suficiente para notarse y un tamaño que no estorba. Van igual de bien con el pelo suelto que recogido.",
-    price: null,
-    availability: "consultar",
-    badge: "Destacado",
-    images: [
-      { src: aArgolla2, alt: "Par de argollas pequeñas en tono dorado sobre papel blanco" },
-      { src: aArgolla, alt: "Aretes Lía vistos de frente" },
-    ],
-  },
-  {
-    slug: "anillo-enlace",
-    name: "Anillo Enlace",
-    category: "anillos",
-    summary: "Aro fino con un eslabón de pequeños brillos.",
-    description:
-      "Un aro delicado interrumpido por un eslabón con brillos. Pensado para llevarse a diario, solo o junto a otros anillos finos.",
-    price: null,
-    availability: "consultar",
-    badge: "Nuevo",
-    variants: { name: "Talla", options: ["Necesito asesoría", "12", "14", "16", "18"] },
-    images: [
-      { src: rEnlace, alt: "Anillo fino en tono dorado con un eslabón de brillos", focus: "50% 38%" },
-      { src: rEnlaceD, alt: "Detalle del eslabón del Anillo Enlace" },
-    ],
-  },
-  {
-    slug: "colgante-corazon",
-    name: "Colgante Corazón",
-    category: "especiales",
-    summary: "Corazón facetado en azul profundo.",
-    description:
-      "Un corazón tallado en facetas, como el de nuestro emblema, suspendido de una cadena en tono plateado. Una pieza para decir algo sin palabras.",
-    price: null,
-    availability: "consultar",
-    badge: "Nuevo",
-    images: [
-      { src: eCorazon, alt: "Colgante de corazón facetado azul sobre tela clara", focus: "47% 50%" },
-      { src: eCorazonD, alt: "Detalle de las facetas del Colgante Corazón" },
-    ],
-  },
-  {
-    slug: "aretes-mila",
-    name: "Aretes Mila",
-    category: "aretes",
-    summary: "Argolla alargada en forma de gota.",
-    description:
-      "Una argolla que se afina y cae como una gota. Cercana al rostro, ilumina sin pesar.",
-    price: null,
-    availability: "consultar",
-    images: [
-      { src: aGota, alt: "Mujer de perfil con arete en forma de gota en tono dorado" },
-      { src: aGotaD, alt: "Detalle del Arete Mila" },
-    ],
-  },
-  {
-    slug: "aretes-eslabon",
-    name: "Aretes Eslabón",
-    category: "aretes",
-    summary: "Colgantes articulados con movimiento.",
-    description:
-      "Eslabones alargados que se balancean con cada paso. Un diseño ligero con un punto geométrico.",
-    price: null,
-    availability: "consultar",
-    images: [
-      { src: aEslabon, alt: "Par de aretes colgantes de eslabones sobre fondo blanco" },
-      { src: aEslabonD, alt: "Detalle de los eslabones de los Aretes Eslabón" },
-    ],
-  },
-  {
-    slug: "anillo-sol",
-    name: "Anillo Sol",
-    category: "anillos",
-    summary: "Banda lisa, limpia y luminosa.",
-    description:
-      "Una banda sencilla con el ancho justo. Para quien prefiere pocas piezas y bien elegidas.",
-    price: null,
-    availability: "consultar",
-    variants: { name: "Talla", options: ["Necesito asesoría", "12", "14", "16", "18"] },
-    images: [
-      { src: rBanda, alt: "Mano con anillos de banda lisa en tono dorado", focus: "50% 55%" },
-      { src: rBandaD, alt: "Detalle del Anillo Sol" },
-    ],
-  },
-  {
-    slug: "anillo-brillo",
-    name: "Anillo Brillo",
-    category: "anillos",
-    summary: "Aro doble con un punto de luz central.",
-    description:
-      "Dos aros que se unen en el centro para sostener un brillo. Un anillo para celebrar algo, o para celebrarte.",
-    price: null,
-    availability: "consultar",
-    variants: { name: "Talla", options: ["Necesito asesoría", "12", "14", "16", "18"] },
-    images: [
-      { src: rBrillo, alt: "Mano con anillo de brillo central", focus: "50% 55%" },
-      { src: rBrilloD, alt: "Detalle del brillo central del Anillo Brillo" },
-    ],
-  },
-  {
-    slug: "set-clavel",
-    name: "Set Clavel",
-    category: "especiales",
-    summary: "Brazalete y aretes con brillos rosa pálido.",
-    description:
-      "Un brazalete rígido y un par de aretes con brillos en rosa pálido. Delicado, femenino y muy nuestro.",
-    price: null,
-    availability: "consultar",
-    badge: "Destacado",
-    images: [
-      { src: eFlor2, alt: "Brazalete y aretes con brillos rosa pálido junto a un clavel", focus: "62% 50%" },
-      { src: eFlor, alt: "Detalle de los aretes del Set Clavel" },
-    ],
-  },
-];
+export const products: Product[] = joyas;
 
-/** Collares, pulseras y sets son piezas reales; el resto sigue siendo de muestra. */
-export const products: Product[] = [...collares, ...pulseras, ...sets, ...muestra];
-
-const nombresDiseno: Record<Diseno | DisenoCollar | DisenoSet, string> = {
-  ...disenos,
-  ...disenosCollar,
-  ...disenosSet,
-};
-
-export const designName = (product: Product) => product.design && nombresDiseno[product.design];
+export const typeName = (product: Product) => getType(getCategory(product.category), product.type)?.title;
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
@@ -207,9 +46,10 @@ export const getNeighbours = (product: Product) => {
 
 export const getRelated = (product: Product, count = 3) => {
   const rest = products.filter((p) => p.slug !== product.slug);
+  const sameType = (p: Product) => p.category === product.category && p.type === product.type;
   return [
-    ...rest.filter((p) => p.design && p.design === product.design && p.fit === product.fit),
-    ...rest.filter((p) => p.category === product.category && !(p.design === product.design && p.fit === product.fit)),
+    ...rest.filter(sameType),
+    ...rest.filter((p) => p.category === product.category && !sameType(p)),
     ...rest.filter((p) => p.category !== product.category && p.badge === "Destacado"),
   ].slice(0, count);
 };

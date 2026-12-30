@@ -9,9 +9,9 @@ import { RecentlyViewed } from "@/components/catalog/recently-viewed";
 import { ShareButton } from "@/components/catalog/share-button";
 import { PlusIcon } from "@/components/brand/icons";
 import { JsonLd } from "@/components/ui/json-ld";
-import { getCategory } from "@/data/categories";
+import { getCategory, getType } from "@/data/categories";
 import { medidas } from "@/data/medidas";
-import { designName, getNeighbours, getProduct, getRelated, products } from "@/data/products";
+import { getNeighbours, getProduct, getRelated, products } from "@/data/products";
 import { site } from "@/data/site";
 import { availabilityLabel, formatPrice } from "@/lib/format";
 
@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
   const { previous, next } = getNeighbours(product);
   const guide = medidas[product.category];
   const sections = guide ? [{ title: "Cómo saber tu medida", text: guide }, ...details] : details;
-  const fitLabel = product.fit && (product.fit === "regulable" ? "Regulable" : "Con broche");
+  const type = getType(category, product.type);
 
   return (
     <>
@@ -98,6 +98,14 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
               <Link href={`/coleccion/${product.category}`} className="hover:text-tinta">
                 {category?.name}
               </Link>
+              {type && type.title !== category?.name && (
+                <>
+                  <span aria-hidden="true"> / </span>
+                  <Link href={`/coleccion/${product.category}/${type.slug}`} className="hover:text-tinta">
+                    {type.title}
+                  </Link>
+                </>
+              )}
             </nav>
             <h1 className="titular-lg mt-4">{name}</h1>
             <p className="mt-4 text-xl">{formatPrice(product.price)}</p>
@@ -108,11 +116,7 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
               />
               {availabilityLabel[availability]}
             </p>
-            {product.design && (
-              <p className="mt-1 text-[0.9375rem] text-tinta-suave">
-                {fitLabel ? `${fitLabel}, ${designName(product)?.toLowerCase()}` : designName(product)}. Código {product.code}
-              </p>
-            )}
+            <p className="mt-1 text-[0.9375rem] text-tinta-suave">Código {product.code}</p>
             <p className="my-8 text-lg">{product.description}</p>
             <BuyBox product={{ slug, name, variants, availability }} />
             <div className="mt-4 flex flex-wrap gap-x-8">
