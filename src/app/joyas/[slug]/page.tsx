@@ -8,6 +8,7 @@ import { PlusIcon } from "@/components/brand/icons";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getCategory } from "@/data/categories";
 import { getProduct, getRelated, products } from "@/data/products";
+import { disenos } from "@/data/pulseras";
 import { site } from "@/data/site";
 import { availabilityLabel, formatPrice } from "@/lib/format";
 
@@ -100,6 +101,11 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
               />
               {availabilityLabel[availability]}
             </p>
+            {product.fit && product.design && (
+              <p className="mt-1 text-[0.9375rem] text-tinta-suave">
+                {product.fit === "regulable" ? "Regulable" : "Con broche"}, {disenos[product.design].toLowerCase()}. Código {product.code}
+              </p>
+            )}
             <p className="my-8 text-lg">{product.description}</p>
             <BuyBox product={{ slug, name, variants, availability }} />
             <div className="mt-10 border-b border-tinta/15">

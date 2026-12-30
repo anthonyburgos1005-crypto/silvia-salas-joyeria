@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { Logo } from "@/components/brand/logo";
 import { BagIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "@/components/brand/icons";
 import { categories } from "@/data/categories";
+import { cierres } from "@/data/pulseras";
 import { navLeft, navRight, type NavItem } from "@/data/nav";
 import { openPanel, useCart } from "@/lib/store";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
@@ -29,7 +30,7 @@ export function Header() {
   const close = () => setMegaPath(null);
 
   const link = ({ href, label }: NavItem) => {
-    const current = pathname === href;
+    const current = pathname === href || (href.startsWith("/coleccion/") && pathname.startsWith(`${href}/`));
     return (
       <Link
         key={href}
@@ -139,6 +140,15 @@ export function Header() {
                     </span>
                     <span className="mt-4 block font-display text-xl leading-tight">{category.name}</span>
                   </Link>
+                  {category.slug === "pulseras" && (
+                    <span className="mt-1 flex gap-4 text-[0.9375rem]">
+                      {cierres.map((c) => (
+                        <Link key={c.slug} href={`/coleccion/pulseras/${c.slug}`} className="py-1 underline decoration-rosa underline-offset-4 hover:text-rosa-hondo">
+                          {c.label}
+                        </Link>
+                      ))}
+                    </span>
+                  )}
                 </motion.li>
               ))}
             </ul>

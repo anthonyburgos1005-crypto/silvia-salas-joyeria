@@ -8,7 +8,7 @@ const layout = [
   { slug: "collar-aurora", cell: "col-span-2 lg:col-span-6", aspect: "aspect-[4/5]", sizes: "(min-width: 1024px) 48vw, 92vw", large: true },
   { slug: "aretes-lia", cell: "lg:col-span-4 lg:col-start-9 lg:mt-56", aspect: "aspect-[4/5]", sizes: "(min-width: 1024px) 32vw, 46vw" },
   { slug: "set-clavel", cell: "max-lg:mt-10 lg:col-span-3 lg:col-start-2 lg:mt-10", aspect: "aspect-[3/4]", sizes: "(min-width: 1024px) 24vw, 46vw" },
-  { slug: "brazalete-alba", cell: "col-span-2 lg:col-span-7 lg:col-start-6 lg:mt-32", aspect: "aspect-[4/5] lg:aspect-[5/4]", sizes: "(min-width: 1024px) 56vw, 92vw", large: true },
+  { slug: "pulsera-trenza", cell: "col-span-2 lg:col-span-6 lg:col-start-7 lg:mt-32", aspect: "aspect-[4/5]", sizes: "(min-width: 1024px) 48vw, 92vw", large: true },
   { slug: "anillo-enlace", cell: "lg:col-span-4 lg:col-start-1", aspect: "aspect-[4/5]", sizes: "(min-width: 1024px) 32vw, 46vw" },
   { slug: "set-seda", cell: "max-lg:mt-10 lg:col-span-5 lg:col-start-7 lg:mt-36", aspect: "aspect-[4/5]", sizes: "(min-width: 1024px) 40vw, 46vw" },
 ];

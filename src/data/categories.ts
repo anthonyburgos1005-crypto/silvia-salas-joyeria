@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
+import { site } from "./site";
 import collares from "@/assets/photos/luz-hombro.jpg";
 import aretes from "@/assets/photos/perfil.jpg";
-import pulseras from "@/assets/photos/p-brazalete.jpg";
 import anillos from "@/assets/photos/manos.jpg";
 import sets from "@/assets/photos/s-seda.jpg";
 import especiales from "@/assets/photos/e-flor-2.jpg";
@@ -47,9 +47,9 @@ export const categories: Category[] = [
   {
     slug: "pulseras",
     name: "Pulseras",
-    intro: "Brazaletes y pulseras para llevar solas o juntas.",
-    image: pulseras,
-    focus: "60% 80%",
+    intro: "Regulables o con broche, ordenadas por diseño para que encuentres la tuya.",
+    image: { src: `${site.basePath}/pulseras/005-detalle.jpg`, width: 900, height: 1125 },
+    focus: "50% 72%",
     cut: "oval",
   },
   {

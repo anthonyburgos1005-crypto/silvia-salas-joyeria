@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useState, ViewTransition } from "react";
+import { useDeferredValue, useState } from "react";
 import Link from "next/link";
 import { usePath } from "@/lib/use-path";
 import { motion } from "motion/react";
@@ -8,9 +8,11 @@ import { SearchIcon } from "@/components/brand/icons";
 import { Headline } from "@/components/ui/reveal";
 import { categories, getCategory } from "@/data/categories";
 import { products } from "@/data/products";
+import { getCierre } from "@/data/pulseras";
 import { searchProducts } from "@/lib/search";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
-import { ProductCard } from "./product-card";
+import { BraceletSections } from "./bracelet-sections";
+import { ProductGrid } from "./product-grid";
 
 const filters = [
   { href: "/coleccion", label: "Todas" },
@@ -22,9 +24,13 @@ export function Catalog() {
   const pathname = usePath();
   const [query, setQuery] = useState("");
   const deferred = useDeferredValue(query);
-  const category = getCategory(pathname.split("/")[2] ?? "");
+  const [, , slug = "", sub] = pathname.split("/");
+  const category = getCategory(slug);
+  const cierre = slug === "pulseras" ? getCierre(sub) : undefined;
   const pool = deferred.trim() ? searchProducts(deferred) : products;
-  const visible = category ? pool.filter((p) => p.category === category.slug) : pool;
+  const visible = pool.filter(
+    (p) => (!category || p.category === category.slug) && (!cierre || p.fit === cierre.fit),
+  );
 
   return (
     <div className="contenedor pt-36 pb-28 lg:pt-48 lg:pb-40">
@@ -32,11 +38,12 @@ export function Catalog() {
         <Headline
           key={pathname}
           as="h1"
-          lines={category ? [category.name] : ["PIEZAS QUE", "CUENTAN HISTORIAS."]}
+          lines={cierre ? [cierre.title] : category ? [category.name] : ["PIEZAS QUE", "CUENTAN HISTORIAS."]}
           className="titular-xl"
         />
         <p className="mt-6 max-w-lg text-lg lg:text-xl">
-          {category?.intro ?? "Descubre nuestra selección de joyas diseñadas para acompañarte en cada momento."}
+          {cierre?.intro ??
+            category?.intro ?? "Descubre nuestra selección de joyas diseñadas para acompañarte en cada momento."}
         </p>
       </header>
 
@@ -44,7 +51,7 @@ export function Catalog() {
         <nav aria-label="Filtrar por categoría" className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:px-0">
           <ul className="flex gap-7 whitespace-nowrap">
             {filters.map(({ href, label }) => {
-              const current = pathname === href;
+              const current = href === "/coleccion" ? pathname === href : pathname.startsWith(href);
               return (
                 <li key={href}>
                   <Link
@@ -81,12 +88,13 @@ export function Catalog() {
         </label>
       </div>
 
-      <h2 className="sr-only">Piezas</h2>
       <p className="sr-only" role="status">
         {visible.length === 1 ? "1 pieza" : `${visible.length} piezas`}
       </p>
 
-      {visible.length === 0 ? (
+      {slug === "pulseras" && visible.length > 0 ? (
+        <BraceletSections products={visible} active={cierre?.slug} />
+      ) : visible.length === 0 ? (
         <div className="py-28">
           <p className="max-w-xl font-display text-3xl leading-snug">Ninguna pieza coincide con «{deferred}».</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -99,15 +107,10 @@ export function Catalog() {
           </div>
         </div>
       ) : (
-        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:mt-14 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-20">
-          {visible.map((product, i) => (
-            <ViewTransition key={product.slug} default="pieza">
-              <li className="lg:[&:nth-child(3n+2)]:translate-y-20 max-lg:even:translate-y-8">
-                <ProductCard product={product} sizes="(min-width: 1024px) 30vw, 48vw" eager={i < 3} />
-              </li>
-            </ViewTransition>
-          ))}
-        </ul>
+        <div className="mt-10 lg:mt-14">
+          <h2 className="sr-only">Piezas</h2>
+          <ProductGrid key={pathname + deferred} products={visible} eager={3} paged />
+        </div>
       )}
     </div>
   );

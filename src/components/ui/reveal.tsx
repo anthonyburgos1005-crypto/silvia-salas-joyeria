@@ -29,11 +29,11 @@ export function Headline({
       transition={{ staggerChildren: 0.1 }}
     >
       {lines.map((line, i) => (
-        <span key={line} className="-mt-[0.14em] block overflow-hidden pt-[0.14em]">
+        <span key={line} className="-mt-[0.14em] -mb-[0.2em] block overflow-hidden pt-[0.14em] pb-[0.2em]">
           <motion.span
             data-revela
             className="block"
-            variants={{ oculto: { y: "112%" }, visible: { y: "0%" } }}
+            variants={{ oculto: { y: "135%" }, visible: { y: "0%" } }}
             transition={{ duration: 1.15, ease: SEDA }}
           >
             {line}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/data/categories";
 import { products } from "@/data/products";
+import { cierres } from "@/data/pulseras";
 import { site } from "@/data/site";
 
 export const dynamic = "force-static";
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/coleccion",
     ...categories.map((c) => `/coleccion/${c.slug}`),
+    ...cierres.map((c) => `/coleccion/pulseras/${c.slug}`),
     ...products.map((p) => `/joyas/${p.slug}`),
     "/nosotros",
     "/contacto",

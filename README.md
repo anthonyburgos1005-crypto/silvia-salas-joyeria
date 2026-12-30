@@ -20,7 +20,8 @@ Lo usan el SEO, el sitemap y los enlaces a joyas de los mensajes de WhatsApp.
 | Quiero cambiar… | Archivo |
 | --- | --- |
 | WhatsApp, Instagram, Facebook, descripción | `src/data/site.ts` |
-| Joyas: nombre, precio, fotos, tallas, disponibilidad | `src/data/products.ts` |
+| Pulseras: nombre, precio, cierre y diseño | `src/data/pulseras.ts` y las fotos en `public/pulseras/` |
+| Otras joyas (de muestra) | `src/data/products.ts` |
 | Categorías y sus fotos | `src/data/categories.ts` |
 | Piezas destacadas del inicio | `src/components/home/featured.tsx` |
 | Políticas | `src/app/politicas/` |
@@ -36,7 +37,7 @@ La segunda foto es la que aparece al pasar el cursor.
 
 ## Pendiente antes de publicar
 
-- **Catálogo de muestra.** Los nombres, textos y fotos de las joyas son de ejemplo. Las fotos son de
+- **Catálogo de muestra.** Las pulseras son reales. Los demás nombres, textos y fotos son de ejemplo. Esas fotos son de
   Unsplash (licencia gratuita) y no corresponden a piezas de la marca: hay que sustituirlas.
 - **Precios y disponibilidad.** Todas las piezas figuran «a consultar».
 - **Tipografías.** El manual usa Qeilab y Cocogoose, que son de pago. Se usan Italiana y Urbanist, libres

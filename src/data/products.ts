@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { CategorySlug } from "./categories";
+import { pulseras, type Cierre, type Diseno } from "./pulseras";
 
 import cMedallon from "@/assets/photos/c-medallon.jpg";
 import cMedallonD from "@/assets/photos/c-medallon-detalle.jpg";
@@ -15,12 +16,6 @@ import aGota from "@/assets/photos/a-gota.jpg";
 import aGotaD from "@/assets/photos/a-gota-detalle.jpg";
 import aEslabon from "@/assets/photos/a-eslabon.jpg";
 import aEslabonD from "@/assets/photos/a-eslabon-detalle.jpg";
-import pBrazalete from "@/assets/photos/p-brazalete.jpg";
-import pBrazaleteD from "@/assets/photos/p-brazalete-detalle.jpg";
-import pGrano from "@/assets/photos/p-grano.jpg";
-import pGranoD from "@/assets/photos/p-grano-detalle.jpg";
-import pRocio from "@/assets/photos/p-rocio.jpg";
-import pRocioD from "@/assets/photos/p-rocio-detalle.jpg";
 import rEnlace from "@/assets/photos/r-enlace.jpg";
 import rEnlaceD from "@/assets/photos/r-enlace-detalle.jpg";
 import rBanda from "@/assets/photos/r-banda.jpg";
@@ -37,10 +32,11 @@ import eFlor from "@/assets/photos/e-flor-detalle.jpg";
 import eFlor2 from "@/assets/photos/e-flor-2.jpg";
 
 /**
- * CATÁLOGO DE MUESTRA
+ * CATÁLOGO
  * -------------------------------------------------------------------------
- * Los nombres, descripciones y fotografías son de ejemplo: sustitúyelos por
- * las piezas reales. Para añadir una joya, copia un bloque y cambia sus datos.
+ * Las pulseras reales están en pulseras.ts. Las piezas de este archivo son de
+ * MUESTRA (nombres, textos y fotos de ejemplo): sustitúyelas por las reales.
+ * Para añadir una joya, copia un bloque y cambia sus datos.
  *
  *  price         Número en soles (129.9) o `null` para mostrar «Precio a consultar».
  *  availability  "disponible" | "agotado" | "consultar"
@@ -60,6 +56,11 @@ export interface Product {
   slug: string;
   name: string;
   category: CategorySlug;
+  /** Código de la foto, para identificar la pieza en la tienda. */
+  code?: string;
+  /** Solo pulseras: tipo de cierre y diseño. */
+  fit?: Cierre;
+  design?: Diseno;
   summary: string;
   description: string;
   price: number | null;
@@ -69,7 +70,7 @@ export interface Product {
   images: ProductImage[];
 }
 
-export const products: Product[] = [
+const muestra: Product[] = [
   {
     slug: "collar-aurora",
     name: "Collar Aurora",
@@ -98,21 +99,6 @@ export const products: Product[] = [
     images: [
       { src: aArgolla2, alt: "Par de argollas pequeñas en tono dorado sobre papel blanco" },
       { src: aArgolla, alt: "Aretes Lía vistos de frente" },
-    ],
-  },
-  {
-    slug: "brazalete-alba",
-    name: "Brazalete Alba",
-    category: "pulseras",
-    summary: "Silueta curva y pulida, para llevar sola.",
-    description:
-      "Un brazalete de línea redondeada que refleja la luz en cada movimiento. Es una pieza protagonista: no necesita compañía.",
-    price: null,
-    availability: "consultar",
-    badge: "Destacado",
-    images: [
-      { src: pBrazalete, alt: "Brazalete ancho y pulido en tono dorado en la muñeca de una mujer", focus: "70% 50%" },
-      { src: pBrazaleteD, alt: "Detalle de la superficie pulida del Brazalete Alba" },
     ],
   },
   {
@@ -233,35 +219,6 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "pulsera-trigo",
-    name: "Pulsera Trigo",
-    category: "pulseras",
-    summary: "Doble vuelta de textura granulada.",
-    description:
-      "Dos hileras de pequeños granos que atrapan la luz desde cualquier ángulo. Se lleva sola o mezclada con otras pulseras.",
-    price: null,
-    availability: "consultar",
-    images: [
-      { src: pGrano, alt: "Pulsera doble de textura granulada en tono dorado" },
-      { src: pGranoD, alt: "Detalle de la textura de la Pulsera Trigo" },
-    ],
-  },
-  {
-    slug: "pulsera-rocio",
-    name: "Pulsera Rocío",
-    category: "pulseras",
-    summary: "Una línea continua de puntos de luz.",
-    description:
-      "Pequeños brillos en fila alrededor de la muñeca. Discreta de lejos, preciosa de cerca.",
-    price: null,
-    availability: "consultar",
-    badge: "Nuevo",
-    images: [
-      { src: pRocio, alt: "Pulsera fina de pequeños brillos en la muñeca", focus: "50% 25%" },
-      { src: pRocioD, alt: "Detalle de los brillos de la Pulsera Rocío" },
-    ],
-  },
-  {
     slug: "anillo-sol",
     name: "Anillo Sol",
     category: "anillos",
@@ -322,12 +279,16 @@ export const products: Product[] = [
   },
 ];
 
+/** Las pulseras son piezas reales; el resto sigue siendo de muestra. */
+export const products: Product[] = [...pulseras, ...muestra];
+
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
 export const getRelated = (product: Product, count = 3) => {
   const rest = products.filter((p) => p.slug !== product.slug);
   return [
-    ...rest.filter((p) => p.category === product.category),
+    ...rest.filter((p) => p.design && p.design === product.design && p.fit === product.fit),
+    ...rest.filter((p) => p.category === product.category && !(p.design === product.design && p.fit === product.fit)),
     ...rest.filter((p) => p.category !== product.category && p.badge === "Destacado"),
   ].slice(0, count);
 };
