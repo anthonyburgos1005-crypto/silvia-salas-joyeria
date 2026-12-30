@@ -17,7 +17,7 @@ export const portada: Vitrina[] = [
   {
     id: "charms",
     titulo: ["CHARMS QUE", "CUENTAN HISTORIAS."],
-    texto: "Pulseras con charms y dijes para llevar contigo lo que más quieres.",
+    texto: "Pandora originales y otras pulseras con dijes, para llevar contigo lo que más quieres.",
     grande: "pulsera-estrella-turquesa",
     piezas: ["pulsera-hoja-y-azul", "pulsera-eclipse", "pulsera-viajera", "pulsera-costura"],
     enlace: { href: "/coleccion/pulseras/normales#dijes", label: "Ver pulseras con dijes" },

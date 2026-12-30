@@ -48,6 +48,8 @@ export interface Product {
   category: CategorySlug;
   /** Código de la foto, para identificar la pieza en la tienda. */
   code?: string;
+  /** Marca de la pieza cuando es de otra casa y es original. */
+  brand?: string;
   /** Solo pulseras: tipo de cierre. */
   fit?: Cierre;
   /** Pulseras, collares y sets: sección en la que aparecen. */

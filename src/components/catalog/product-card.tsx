@@ -28,7 +28,7 @@ export function ProductCard({
   still?: boolean;
 }) {
   const [main] = product.images;
-  const label = product.availability === "agotado" ? "Agotado" : product.badge;
+  const label = product.availability === "agotado" ? "Agotado" : product.brand ? `${product.brand} original` : product.badge;
   const photo = (
     <div className="absolute inset-0">
       <Image

@@ -72,7 +72,7 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
           description: product.description,
           category: category?.name,
           image: images.map((image) => new URL(image.src.src, site.url).href),
-          brand: { "@type": "Brand", name: "Silvia Salas" },
+          brand: { "@type": "Brand", name: product.brand ?? "Silvia Salas" },
           ...(product.price !== null && {
             offers: {
               "@type": "Offer",
