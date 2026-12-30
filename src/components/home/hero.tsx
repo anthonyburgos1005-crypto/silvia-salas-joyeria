@@ -24,7 +24,7 @@ export function Hero() {
         </div>
       </div>
 
-      <section className="relative h-svh min-h-[36rem] overflow-hidden bg-tinta text-white">
+      <section className="relative h-[86svh] min-h-[34rem] overflow-hidden bg-tinta text-white">
         <HeroCamera>
           <div className="hero-foto h-full w-full">
             <picture>

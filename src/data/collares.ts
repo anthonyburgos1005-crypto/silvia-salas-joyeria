@@ -73,7 +73,8 @@ const filas: Fila[] = [
   ["132", "Cadena con Esferas", "esferas", "Cadena delgada con esferas a cada tramo."],
 ];
 
-const destacadas = new Set(["111", "129", "137", "138", "155", "159", "163"]);
+const destacadas = new Set(["111", "129", "137", "138", "159"]);
+const nuevas = new Set(["155", "156", "157", "161", "163"]);
 
 const foto = (archivo: string, width: number, height: number) => ({
   src: `${site.basePath}/collares/${archivo}.jpg`,
@@ -91,6 +92,6 @@ export const collares: Product[] = filas.map(([codigo, nombre, diseno, resumen, 
   description: `${resumen} Si quieres saber el largo o cómo combinar esta pieza, te asesoramos por WhatsApp.`,
   price: precio ?? null,
   availability: "consultar",
-  badge: destacadas.has(codigo) ? "Destacado" : undefined,
+  badge: nuevas.has(codigo) ? "Nuevo" : destacadas.has(codigo) ? "Destacado" : undefined,
   images: [{ src: foto(codigo, 1200, 1500), alt: `${nombre}. ${resumen}` }],
 }));

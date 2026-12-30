@@ -144,7 +144,7 @@ const cierreTexto: Record<Cierre, string> = {
   normal: "Lleva cierre de broche. Si dudas con la medida, te asesoramos por WhatsApp.",
 };
 
-const destacadas = new Set(["001", "005", "014", "054", "083", "094"]);
+const destacadas = new Set(["001", "003", "005", "014", "054", "083", "094", "110"]);
 
 const foto = (archivo: string, width: number, height: number) => ({
   src: `${site.basePath}/pulseras/${archivo}.jpg`,
