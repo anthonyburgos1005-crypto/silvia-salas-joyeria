@@ -23,21 +23,17 @@ type Fila = [codigo: string, nombre: string, diseno: DisenoCollar, resumen: stri
 
 const filas: Fila[] = [
   // Gargantillas
-  [
-    "155",
-    "Gargantilla Árbol de la Vida",
-    "gargantillas",
-    "Medalla con árbol y la frase «Nuestro árbol de la vida eres tú, mamá».",
-  ],
-  ["157", "Gargantilla Mariposas", "gargantillas", "Mariposas a lo largo de la cadena y una más que cae al centro."],
-  ["158", "Gargantilla Trébol Negro", "gargantillas", "Tréboles negros con borde de bolitas, unidos por eslabones."],
-  [
-    "156",
-    "Gargantilla Estrella de Mar",
-    "gargantillas",
-    "Estrella de mar con volumen y una piedra celeste, en eslabones alargados.",
-  ],
+  ["159", "Gargantilla Perlada", "gargantillas", "Cuentas alargadas de color marfil con brillo de perla."],
+  ["163", "Gargantilla Celeste", "gargantillas", "Cuentas facetadas en tonos celestes que juegan con la luz."],
+  ["161", "Gargantilla Tramos de Color", "gargantillas", "Tramos de cuentas rojas, rosadas, blancas y verdes, separados por cuentas doradas."],
+  ["160", "Gargantilla Verde y Azul", "gargantillas", "Cuentas facetadas que alternan verde, azul y transparente."],
+  ["162", "Gargantilla Lila", "gargantillas", "Una hilera fina de cuentas lilas, muy delicada."],
+  ["164", "Gargantilla Pastel", "gargantillas", "Cuentas pequeñas en lila, celeste y tonos durazno."],
   // Con dije
+  ["155", "Collar Árbol de la Vida", "dije", "Medalla con árbol y la frase «Nuestro árbol de la vida eres tú, mamá»."],
+  ["157", "Collar Mariposas", "dije", "Mariposas a lo largo de la cadena y una más que cae al centro."],
+  ["158", "Collar Trébol Negro", "dije", "Tréboles negros con borde de bolitas, unidos por eslabones."],
+  ["156", "Collar Estrella de Mar", "dije", "Estrella de mar con volumen y una piedra celeste, en eslabones alargados."],
   ["137", "Collar Estrella Azul", "dije", "Estrella facetada en azul intenso."],
   ["138", "Collar Mamá e Hija", "dije", "Mamá e hija de la mano, con vestido rosa."],
   ["136", "Collar Avión", "dije", "Avión con piedras verdes en las alas."],
@@ -77,7 +73,7 @@ const filas: Fila[] = [
   ["132", "Cadena con Esferas", "esferas", "Cadena delgada con esferas a cada tramo."],
 ];
 
-const destacadas = new Set(["111", "129", "137", "138", "155"]);
+const destacadas = new Set(["111", "129", "137", "138", "155", "159", "163"]);
 
 const foto = (archivo: string, width: number, height: number) => ({
   src: `${site.basePath}/collares/${archivo}.jpg`,

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
 import { formatPrice } from "@/lib/format";
+import { FavoriteHeart } from "./favorite-button";
 import { QuickAdd } from "./quick-add";
 
 /**
@@ -15,6 +16,7 @@ export function ProductCard({
   aspect = "aspect-[4/5]",
   large,
   eager,
+  still,
 }: {
   product: Product;
   sizes: string;
@@ -22,28 +24,37 @@ export function ProductCard({
   large?: boolean;
   /** Para las piezas visibles al abrir la página. */
   eager?: boolean;
+  /** Sin transición hacia la ficha: para listas que pueden repetir una pieza de la misma página. */
+  still?: boolean;
 }) {
   const [main] = product.images;
+  const label = product.availability === "agotado" ? "Agotado" : product.badge;
+  const photo = (
+    <div className="absolute inset-0">
+      <Image
+        src={main.src}
+        alt={main.alt}
+        fill
+        loading={eager ? "eager" : "lazy"}
+        sizes={sizes}
+        className="object-cover"
+        style={{ objectPosition: main.focus }}
+      />
+    </div>
+  );
   return (
     <article className="group/joya relative">
       <div className={`relative overflow-hidden bg-champagne ${aspect}`}>
-        <ViewTransition name={`joya-${product.slug}`} share="joya" default="none">
-          <div className="absolute inset-0">
-            <Image
-              src={main.src}
-              alt={main.alt}
-              fill
-              loading={eager ? "eager" : "lazy"}
-              sizes={sizes}
-              className="object-cover"
-              style={{ objectPosition: main.focus }}
-            />
-          </div>
-        </ViewTransition>
-        {product.badge && (
-          <span className="absolute top-3 left-3 bg-white/90 px-2.5 py-1 text-xs">{product.badge}</span>
+        {still ? (
+          photo
+        ) : (
+          <ViewTransition name={`joya-${product.slug}`} share="joya" default="none">
+            {photo}
+          </ViewTransition>
         )}
+        {label && <span className="absolute top-3 left-3 bg-white/90 px-2.5 py-1 text-xs">{label}</span>}
         <Link href={`/joyas/${product.slug}`} className="absolute inset-0 focus-visible:outline-offset-[-6px]" aria-label={product.name} tabIndex={-1} />
+        <FavoriteHeart product={{ slug: product.slug, name: product.name }} />
         <QuickAdd product={product} />
       </div>
       <div className="pt-4">

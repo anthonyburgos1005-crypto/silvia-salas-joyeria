@@ -26,6 +26,18 @@ export const BagIcon = (p: Props) => (
   </svg>
 );
 
+export const HeartIcon = (p: Props) => (
+  <svg {...line} {...p}>
+    <path d="M12 20 3.5 11.2a4.9 4.9 0 0 1 0-6.6 4.5 4.5 0 0 1 6.4 0L12 6.8l2.1-2.2a4.5 4.5 0 0 1 6.4 0 4.9 4.9 0 0 1 0 6.6z" />
+  </svg>
+);
+
+export const ShareIcon = (p: Props) => (
+  <svg {...line} {...p}>
+    <path d="M12 15V3.5m-4 4 4-4 4 4M6 11.5H4.5v9h15v-9H18" />
+  </svg>
+);
+
 export const MenuIcon = (p: Props) => (
   <svg {...line} {...p}>
     <path d="M3 8.5h18M3 15.5h12" />

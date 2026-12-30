@@ -3,11 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BuyBox } from "@/components/catalog/buy-box";
 import { Gallery } from "@/components/catalog/gallery";
+import { FavoriteToggle } from "@/components/catalog/favorite-button";
 import { ProductCard } from "@/components/catalog/product-card";
+import { RecentlyViewed } from "@/components/catalog/recently-viewed";
+import { ShareButton } from "@/components/catalog/share-button";
 import { PlusIcon } from "@/components/brand/icons";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getCategory } from "@/data/categories";
-import { designName, getProduct, getRelated, products } from "@/data/products";
+import { medidas } from "@/data/medidas";
+import { designName, getNeighbours, getProduct, getRelated, products } from "@/data/products";
 import { site } from "@/data/site";
 import { availabilityLabel, formatPrice } from "@/lib/format";
 
@@ -53,6 +57,9 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
   if (!product) notFound();
   const category = getCategory(product.category);
   const { slug, name, images, variants, availability } = product;
+  const { previous, next } = getNeighbours(product);
+  const guide = medidas[product.category];
+  const sections = guide ? [{ title: "Cómo saber tu medida", text: guide }, ...details] : details;
   const fitLabel = product.fit && (product.fit === "regulable" ? "Regulable" : "Con broche");
 
   return (
@@ -108,8 +115,12 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
             )}
             <p className="my-8 text-lg">{product.description}</p>
             <BuyBox product={{ slug, name, variants, availability }} />
+            <div className="mt-4 flex flex-wrap gap-x-8">
+              <FavoriteToggle product={{ slug, name }} />
+              <ShareButton name={name} />
+            </div>
             <div className="mt-10 border-b border-tinta/15">
-              {details.map(({ title, text }) => (
+              {sections.map(({ title, text }) => (
                 <details key={title} className="group/detalle border-t border-tinta/15" name="detalles">
                   <summary className="flex min-h-14 list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
                     {title}
@@ -119,6 +130,22 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
                 </details>
               ))}
             </div>
+            <nav aria-label={`Más ${category?.name.toLowerCase()}`} className="mt-6 flex justify-between gap-6">
+              {previous ? (
+                <Link href={`/joyas/${previous.slug}`} className="min-h-11 max-w-[48%]">
+                  <span className="block text-sm text-tinta-suave">Anterior</span>
+                  <span className="underline decoration-rosa underline-offset-4">{previous.name}</span>
+                </Link>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <Link href={`/joyas/${next.slug}`} className="min-h-11 max-w-[48%] text-right">
+                  <span className="block text-sm text-tinta-suave">Siguiente</span>
+                  <span className="underline decoration-rosa underline-offset-4">{next.name}</span>
+                </Link>
+              )}
+            </nav>
           </div>
         </div>
       </div>
@@ -134,6 +161,7 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
           ))}
         </ul>
       </section>
+      <RecentlyViewed slug={slug} />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import { SearchIcon } from "@/components/brand/icons";
 import { Headline } from "@/components/ui/reveal";
 import { categories, getCategory } from "@/data/categories";
-import { products } from "@/data/products";
+import { products, type Product } from "@/data/products";
 import { disenosCollar } from "@/data/collares";
 import { cierres, disenos, getCierre } from "@/data/pulseras";
 import { disenosSet } from "@/data/sets";
@@ -21,18 +21,37 @@ const filters = [
   ...categories.map((c) => ({ href: `/coleccion/${c.slug}`, label: c.name })),
 ];
 
+const byPrice = (a: Product, b: Product, way: 1 | -1) =>
+  a.price === null || b.price === null ? Number(a.price === null) - Number(b.price === null) : (a.price - b.price) * way;
+
+const orders = {
+  sugerido: { label: "Orden sugerido", compare: undefined },
+  nuevas: { label: "Lo más nuevo", compare: (a: Product, b: Product) => Number(b.code ?? 0) - Number(a.code ?? 0) },
+  nombre: { label: "Por nombre", compare: (a: Product, b: Product) => a.name.localeCompare(b.name, "es") },
+  menor: { label: "Menor precio", compare: (a: Product, b: Product) => byPrice(a, b, 1) },
+  mayor: { label: "Mayor precio", compare: (a: Product, b: Product) => byPrice(a, b, -1) },
+};
+type Order = keyof typeof orders;
+
+// Ordenar por precio solo aparece cuando hay precios que comparar.
+const hasPrices = products.filter((p) => p.price !== null).length > 1;
+const orderOptions = (Object.keys(orders) as Order[]).filter((key) => hasPrices || (key !== "menor" && key !== "mayor"));
+
 /** Vive en el layout de /coleccion: al cambiar de categoría las piezas se recolocan. */
 export function Catalog() {
   const pathname = usePath();
   const [query, setQuery] = useState("");
+  const [order, setOrder] = useState<Order>("sugerido");
   const deferred = useDeferredValue(query);
   const [, , slug = "", sub] = pathname.split("/");
   const category = getCategory(slug);
   const cierre = slug === "pulseras" ? getCierre(sub) : undefined;
   const pool = deferred.trim() ? searchProducts(deferred) : products;
-  const visible = pool.filter(
+  const matching = pool.filter(
     (p) => (!category || p.category === category.slug) && (!cierre || p.fit === cierre.fit),
   );
+  const { compare } = orders[order];
+  const visible = compare ? [...matching].sort(compare) : matching;
 
   return (
     <div className="contenedor pt-36 pb-28 lg:pt-48 lg:pb-40">
@@ -77,7 +96,8 @@ export function Catalog() {
             })}
           </ul>
         </nav>
-        <label className="flex items-center gap-3 border-b border-tinta/40 focus-within:border-rosa-hondo lg:w-64">
+        <div className="flex gap-5 lg:shrink-0">
+        <label className="flex min-w-0 flex-1 items-center gap-3 border-b border-tinta/40 focus-within:border-rosa-hondo lg:w-56">
           <SearchIcon className="size-5 shrink-0" />
           <input
             type="search"
@@ -88,6 +108,19 @@ export function Catalog() {
             className="h-12 w-full min-w-0 bg-transparent outline-none placeholder:text-tinta-suave"
           />
         </label>
+          <select
+            aria-label="Ordenar las piezas"
+            value={order}
+            onChange={(event) => setOrder(event.target.value as Order)}
+            className="h-12 border-b border-tinta/40 bg-transparent outline-none focus:border-rosa-hondo"
+          >
+            {orderOptions.map((key) => (
+              <option key={key} value={key}>
+                {orders[key].label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <p className="sr-only" role="status">
@@ -123,7 +156,7 @@ export function Catalog() {
       ) : (
         <div className="mt-10 lg:mt-14">
           <h2 className="sr-only">Piezas</h2>
-          <ProductGrid key={pathname + deferred} products={visible} eager={3} paged />
+          <ProductGrid key={pathname + deferred + order} products={visible} eager={3} paged />
         </div>
       )}
     </div>

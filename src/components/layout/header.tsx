@@ -6,12 +6,11 @@ import Link from "next/link";
 import { usePath } from "@/lib/use-path";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Logo } from "@/components/brand/logo";
-import { BagIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "@/components/brand/icons";
+import { BagIcon, HeartIcon, MenuIcon, SearchIcon } from "@/components/brand/icons";
 import { categories } from "@/data/categories";
 import { cierres } from "@/data/pulseras";
 import { navLeft, navRight, type NavItem } from "@/data/nav";
-import { openPanel, useCart } from "@/lib/store";
-import { messages, whatsappUrl } from "@/lib/whatsapp";
+import { openPanel, useCart, useFavorites } from "@/lib/store";
 
 const SEDA = [0.22, 1, 0.36, 1] as const;
 const iconButton = "relative grid size-11 place-items-center transition-opacity duration-300 hover:opacity-60";
@@ -95,15 +94,7 @@ export function Header() {
             <button type="button" className={iconButton} aria-label="Buscar joyas" onClick={() => openPanel("busqueda")}>
               <SearchIcon className="size-[1.35rem]" />
             </button>
-            <a
-              href={whatsappUrl(messages.general())}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative hidden size-11 place-items-center transition-opacity duration-300 hover:opacity-60 sm:grid"
-              aria-label="Escribir por WhatsApp"
-            >
-              <WhatsAppIcon className="size-[1.35rem]" />
-            </a>
+            <FavoritesButton />
             <BagButton />
           </div>
         </div>
@@ -140,6 +131,15 @@ export function Header() {
                     </span>
                     <span className="mt-4 block font-display text-xl leading-tight">{category.name}</span>
                   </Link>
+                  {category.slug === "collares" && (
+                    <Link
+                      href="/coleccion/collares#gargantillas"
+                      onClick={close}
+                      className="mt-1 inline-block py-1 text-[0.9375rem] underline decoration-rosa underline-offset-4 hover:text-rosa-hondo"
+                    >
+                      Gargantillas
+                    </Link>
+                  )}
                   {category.slug === "pulseras" && (
                     <span className="mt-1 flex gap-4 text-[0.9375rem]">
                       {cierres.map((c) => (
@@ -156,6 +156,20 @@ export function Header() {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+function FavoritesButton() {
+  const count = useFavorites().length;
+  return (
+    <button
+      type="button"
+      className="relative hidden size-11 place-items-center transition-opacity duration-300 hover:opacity-60 sm:grid"
+      aria-label={count === 0 ? "Abrir favoritos" : `Abrir favoritos, ${count} ${count === 1 ? "pieza" : "piezas"}`}
+      onClick={() => openPanel("favoritos")}
+    >
+      <HeartIcon className={`size-[1.35rem] ${count > 0 ? "fill-current" : ""}`} />
+    </button>
   );
 }
 

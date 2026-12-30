@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Italiana, Mrs_Saint_Delafield, Urbanist } from "next/font/google";
 import "./globals.css";
 import { CartPanel } from "@/components/cart/cart-panel";
+import { FavoritesPanel } from "@/components/catalog/favorites-panel";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { SearchPanel } from "@/components/layout/search-panel";
+import { BackToTop } from "@/components/ui/back-to-top";
 import { Cursor } from "@/components/ui/cursor";
 import { JsonLd } from "@/components/ui/json-ld";
 import { WhatsAppFloat } from "@/components/whatsapp/whatsapp-float";
@@ -69,6 +71,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MobileMenu />
         <SearchPanel />
         <CartPanel />
+        <FavoritesPanel />
+        <BackToTop />
         <WhatsAppFloat />
         <Cursor />
       </body>

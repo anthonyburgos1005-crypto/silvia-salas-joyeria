@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { getProduct, type Product } from "@/data/products";
 
-/* Bolsa de compra guardada en este navegador, más el panel que está abierto. */
+/* Bolsa, favoritos y piezas vistas, guardados en este navegador, más el panel que está abierto. */
 
 export interface CartItem {
   slug: string;
@@ -11,7 +11,7 @@ export interface CartItem {
   quantity: number;
 }
 
-export type PanelName = "bolsa" | "busqueda" | "menu" | null;
+export type PanelName = "bolsa" | "favoritos" | "busqueda" | "menu" | null;
 
 const KEY = "silvia-salas:bolsa";
 const EMPTY: CartItem[] = [];
@@ -59,8 +59,10 @@ function write(next: CartItem[]) {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (event: StorageEvent) => {
-    if (event.key !== KEY) return;
-    items = null;
+    if (event.key === KEY) items = null;
+    else if (event.key === favoriteList.key) favoriteList.forget();
+    else if (event.key === recentList.key) recentList.forget();
+    else return;
     listener();
   };
   window.addEventListener("storage", onStorage);
@@ -69,6 +71,57 @@ function subscribe(listener: () => void) {
     window.removeEventListener("storage", onStorage);
   };
 }
+
+/** Lista de joyas (solo sus identificadores) guardada en este navegador. */
+function savedList(key: string) {
+  let slugs: string[] | null = null;
+  const load = () => {
+    try {
+      const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      return Array.isArray(parsed)
+        ? parsed.filter((slug): slug is string => typeof slug === "string" && getProduct(slug) !== undefined)
+        : [];
+    } catch {
+      return [];
+    }
+  };
+  return {
+    key,
+    get: () => (slugs ??= load()),
+    forget: () => {
+      slugs = null;
+    },
+    set(next: string[]) {
+      slugs = next;
+      try {
+        localStorage.setItem(key, JSON.stringify(next));
+      } catch {
+        // Sin almacenamiento: dura lo que dure la visita.
+      }
+      emit();
+    },
+  };
+}
+
+const favoriteList = savedList("silvia-salas:favoritos");
+const recentList = savedList("silvia-salas:vistas");
+const NONE: string[] = [];
+
+export const favorites = {
+  toggle(slug: string) {
+    const current = favoriteList.get();
+    favoriteList.set(current.includes(slug) ? current.filter((s) => s !== slug) : [slug, ...current]);
+  },
+};
+
+/** Recuerda la última joya visitada; guarda las ocho más recientes. */
+export const rememberVisit = (slug: string) => {
+  const current = recentList.get();
+  if (current[0] !== slug) recentList.set([slug, ...current.filter((s) => s !== slug)].slice(0, 8));
+};
+
+export const useFavorites = () => useSyncExternalStore(subscribe, favoriteList.get, () => NONE);
+export const useRecent = () => useSyncExternalStore(subscribe, recentList.get, () => NONE);
 
 const same = (a: CartItem, slug: string, variant?: string) => a.slug === slug && a.variant === variant;
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
@@ -8,9 +9,14 @@ import { HeartMark } from "@/components/brand/logo";
 import { Sheet } from "@/components/ui/sheet";
 import { formatPrice } from "@/lib/format";
 import { cart, closePanel, toLines, useCart, usePanel, type CartLine } from "@/lib/store";
-import { orderMessage, whatsappUrl } from "@/lib/whatsapp";
+import { orderMessage, whatsappUrl, type OrderNotes } from "@/lib/whatsapp";
+
+const field =
+  "h-11 w-full min-w-0 border-b border-tinta/40 bg-transparent outline-none placeholder:text-tinta-suave focus:border-rosa-hondo";
 
 export function CartPanel() {
+  // Los datos viven solo mientras la página está abierta: no se guardan.
+  const [notes, setNotes] = useState<OrderNotes>({ name: "", place: "", gift: false, note: "" });
   const open = usePanel() === "bolsa";
   const lines = toLines(useCart());
   const close = () => closePanel("bolsa");
@@ -24,6 +30,7 @@ export function CartPanel() {
       variant: variant ? `${product.variants?.name}: ${variant}` : undefined,
       quantity,
     })),
+    notes,
   );
 
   return (
@@ -63,7 +70,49 @@ export function CartPanel() {
               </AnimatePresence>
             </ul>
 
-            <div className="bg-rubor px-6 pt-5 pb-7 sm:px-8">
+            <div className="bg-rubor px-6 pt-4 pb-7 sm:px-8">
+              <details className="group/datos mb-4 border-b border-tinta/15">
+                <summary className="flex min-h-11 list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  Añadir datos al pedido (opcional)
+                  <PlusIcon className="size-5 shrink-0 transition-transform duration-500 ease-seda group-open/datos:rotate-45" />
+                </summary>
+                <div className="grid grid-cols-2 gap-x-5 gap-y-1 pb-4">
+                  <input
+                    aria-label="Tu nombre"
+                    placeholder="Tu nombre"
+                    autoComplete="given-name"
+                    maxLength={60}
+                    value={notes.name}
+                    onChange={(event) => setNotes({ ...notes, name: event.target.value })}
+                    className={field}
+                  />
+                  <input
+                    aria-label="Distrito o ciudad"
+                    placeholder="Distrito o ciudad"
+                    maxLength={60}
+                    value={notes.place}
+                    onChange={(event) => setNotes({ ...notes, place: event.target.value })}
+                    className={field}
+                  />
+                  <input
+                    aria-label="Nota para el pedido"
+                    placeholder="Nota: medida, color, fecha…"
+                    maxLength={200}
+                    value={notes.note}
+                    onChange={(event) => setNotes({ ...notes, note: event.target.value })}
+                    className={`${field} col-span-2`}
+                  />
+                  <label className="col-span-2 flex min-h-11 items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={notes.gift}
+                      onChange={(event) => setNotes({ ...notes, gift: event.target.checked })}
+                      className="size-5 accent-rosa-hondo"
+                    />
+                    Es para regalo
+                  </label>
+                </div>
+              </details>
               {priced.length > 0 && (
                 <p className="mb-3 flex items-baseline justify-between gap-4">
                   <span>{priced.length === lines.length ? "Total" : "Subtotal de las piezas con precio"}</span>

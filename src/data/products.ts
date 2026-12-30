@@ -196,6 +196,13 @@ export const designName = (product: Product) => product.design && nombresDiseno[
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
+/** Pieza anterior y siguiente dentro de la misma categoría. */
+export const getNeighbours = (product: Product) => {
+  const list = products.filter((p) => p.category === product.category);
+  const i = list.findIndex((p) => p.slug === product.slug);
+  return { previous: list[i - 1], next: list[i + 1] };
+};
+
 export const getRelated = (product: Product, count = 3) => {
   const rest = products.filter((p) => p.slug !== product.slug);
   return [

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "Qué guarda esta web",
-    text: "Las piezas de tu bolsa se guardan solo en tu navegador, para que sigan ahí cuando vuelvas. Puedes borrarlas vaciando la bolsa o eliminando los datos del sitio. También recordamos, durante tu visita, que ya viste la animación de entrada.",
+    text: "Las piezas de tu bolsa, tus favoritos y las últimas joyas que viste se guardan solo en tu navegador, para que sigan ahí cuando vuelvas. Puedes borrarlos quitando las piezas o eliminando los datos del sitio. El nombre, la ciudad y la nota que añadas a un pedido no se guardan: solo se escriben en tu mensaje de WhatsApp. También recordamos, durante tu visita, que ya viste la animación de entrada.",
   },
   {
     title: "Formulario de contacto",

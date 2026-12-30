@@ -26,14 +26,24 @@ export const messages = {
     name && slug
       ? `Hola, Silvia Salas Joyería. ¿Tienen disponible ${name}?${productLink(slug)}`
       : "Hola, Silvia Salas Joyería. Quisiera consultar la disponibilidad de una joya.",
+  favorites: (items: { name: string; slug: string }[]) =>
+    `Hola, Silvia Salas Joyería. Me gustan estas joyas:\n\n${items.map((item) => `• ${item.name}${productLink(item.slug)}`).join("\n")}\n\n¿Me dan precio y disponibilidad?`,
   order: (name?: string, slug?: string) =>
     name && slug
       ? `Hola, Silvia Salas Joyería. Quiero pedir ${name}.${productLink(slug)}`
       : "Hola, Silvia Salas Joyería. Quiero hacer un pedido.",
 };
 
+/** Datos opcionales que la clienta puede añadir al pedido. */
+export interface OrderNotes {
+  name: string;
+  place: string;
+  gift: boolean;
+  note: string;
+}
+
 /** Mensaje completo del pedido a partir de la bolsa de compra. */
-export function orderMessage(lines: OrderLine[]) {
+export function orderMessage(lines: OrderLine[], notes?: OrderNotes) {
   const detail = lines.map((line) => {
     const variant = line.variant ? ` (${line.variant})` : "";
     const price = line.price === null ? formatPrice(null) : formatPrice(line.price * line.quantity);
@@ -45,5 +55,12 @@ export function orderMessage(lines: OrderLine[]) {
     priced.length === 0
       ? ""
       : `\n\n${priced.length === lines.length ? "Total" : "Subtotal de las piezas con precio"}: ${formatPrice(total)}`;
-  return `Hola, Silvia Salas Joyería. Quiero hacer este pedido:\n\n${detail.join("\n")}${totalLine}\n\n¿Me confirman disponibilidad, pago y entrega?`;
+  const extra = [
+    notes?.name.trim() && `Nombre: ${notes.name.trim()}`,
+    notes?.place.trim() && `Distrito o ciudad: ${notes.place.trim()}`,
+    notes?.gift && "Es para regalo",
+    notes?.note.trim() && `Nota: ${notes.note.trim()}`,
+  ].filter(Boolean);
+  const notesText = extra.length ? `\n\n${extra.join("\n")}` : "";
+  return `Hola, Silvia Salas Joyería. Quiero hacer este pedido:\n\n${detail.join("\n")}${totalLine}${notesText}\n\n¿Me confirman disponibilidad, pago y entrega?`;
 }
