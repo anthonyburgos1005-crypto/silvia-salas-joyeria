@@ -10,6 +10,7 @@ import { categories, getCategory } from "@/data/categories";
 import { products } from "@/data/products";
 import { disenosCollar } from "@/data/collares";
 import { cierres, disenos, getCierre } from "@/data/pulseras";
+import { disenosSet } from "@/data/sets";
 import { searchProducts } from "@/lib/search";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
 import { DesignSections } from "./design-sections";
@@ -105,6 +106,8 @@ export function Catalog() {
         />
       ) : slug === "collares" && visible.length > 0 ? (
         <DesignSections products={visible} designs={disenosCollar} noun={["pieza", "piezas"]} />
+      ) : slug === "sets" && visible.length > 0 ? (
+        <DesignSections products={visible} designs={disenosSet} noun={["set", "sets"]} />
       ) : visible.length === 0 ? (
         <div className="py-28">
           <p className="max-w-xl font-display text-3xl leading-snug">Ninguna pieza coincide con «{deferred}».</p>

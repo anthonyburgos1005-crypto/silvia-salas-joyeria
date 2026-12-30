@@ -5,10 +5,11 @@ import { slugify } from "@/lib/format";
 /**
  * COLLARES Y CADENAS DE SILVIA SALAS
  * Una línea por pieza: [código, nombre, diseño, descripción, precio?]
- *  - código: el número de la foto en public/collares (111.jpg y 111-detalle.jpg)
+ *  - código: el número de la foto en public/collares (111.jpg)
  *  - precio: número en soles; sin él se muestra «Precio a consultar»
  */
 export const disenosCollar = {
+  gargantillas: "Gargantillas",
   dije: "Con dije",
   cruces: "Cruces",
   eslabones: "Cadenas de eslabones",
@@ -21,6 +22,21 @@ export type DisenoCollar = keyof typeof disenosCollar;
 type Fila = [codigo: string, nombre: string, diseno: DisenoCollar, resumen: string, precio?: number];
 
 const filas: Fila[] = [
+  // Gargantillas
+  [
+    "155",
+    "Gargantilla Árbol de la Vida",
+    "gargantillas",
+    "Medalla con árbol y la frase «Nuestro árbol de la vida eres tú, mamá».",
+  ],
+  ["157", "Gargantilla Mariposas", "gargantillas", "Mariposas a lo largo de la cadena y una más que cae al centro."],
+  ["158", "Gargantilla Trébol Negro", "gargantillas", "Tréboles negros con borde de bolitas, unidos por eslabones."],
+  [
+    "156",
+    "Gargantilla Estrella de Mar",
+    "gargantillas",
+    "Estrella de mar con volumen y una piedra celeste, en eslabones alargados.",
+  ],
   // Con dije
   ["137", "Collar Estrella Azul", "dije", "Estrella facetada en azul intenso."],
   ["138", "Collar Mamá e Hija", "dije", "Mamá e hija de la mano, con vestido rosa."],
@@ -61,7 +77,7 @@ const filas: Fila[] = [
   ["132", "Cadena con Esferas", "esferas", "Cadena delgada con esferas a cada tramo."],
 ];
 
-const destacadas = new Set(["111", "129", "137", "138"]);
+const destacadas = new Set(["111", "129", "137", "138", "155"]);
 
 const foto = (archivo: string, width: number, height: number) => ({
   src: `${site.basePath}/collares/${archivo}.jpg`,
@@ -80,8 +96,5 @@ export const collares: Product[] = filas.map(([codigo, nombre, diseno, resumen, 
   price: precio ?? null,
   availability: "consultar",
   badge: destacadas.has(codigo) ? "Destacado" : undefined,
-  images: [
-    { src: foto(codigo, 1200, 1500), alt: `${nombre}. ${resumen}` },
-    { src: foto(`${codigo}-detalle`, 900, 1125), alt: `Detalle: ${nombre}` },
-  ],
+  images: [{ src: foto(codigo, 1200, 1500), alt: `${nombre}. ${resumen}` }],
 }));

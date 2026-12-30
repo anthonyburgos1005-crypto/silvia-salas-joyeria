@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import type { CategorySlug } from "./categories";
 import { collares, disenosCollar, type DisenoCollar } from "./collares";
 import { disenos, pulseras, type Cierre, type Diseno } from "./pulseras";
+import { disenosSet, sets, type DisenoSet } from "./sets";
 
 import aArgolla from "@/assets/photos/a-argolla.jpg";
 import aArgolla2 from "@/assets/photos/a-argolla-2.jpg";
@@ -15,10 +16,6 @@ import rBanda from "@/assets/photos/r-banda.jpg";
 import rBandaD from "@/assets/photos/r-banda-detalle.jpg";
 import rBrillo from "@/assets/photos/r-brillo.jpg";
 import rBrilloD from "@/assets/photos/r-brillo-detalle.jpg";
-import sSeda from "@/assets/photos/s-seda.jpg";
-import sSedaD from "@/assets/photos/s-seda-detalle.jpg";
-import sRosa from "@/assets/photos/s-rosa.jpg";
-import sRosaD from "@/assets/photos/s-rosa-detalle.jpg";
 import eCorazon from "@/assets/photos/e-corazon.jpg";
 import eCorazonD from "@/assets/photos/e-corazon-detalle.jpg";
 import eFlor from "@/assets/photos/e-flor-detalle.jpg";
@@ -27,7 +24,7 @@ import eFlor2 from "@/assets/photos/e-flor-2.jpg";
 /**
  * CATÁLOGO
  * -------------------------------------------------------------------------
- * Las joyas reales están en pulseras.ts y collares.ts. Las piezas de este archivo son de
+ * Las joyas reales están en pulseras.ts, collares.ts y sets.ts. Las piezas de este archivo son de
  * MUESTRA (nombres, textos y fotos de ejemplo): sustitúyelas por las reales.
  * Para añadir una joya, copia un bloque y cambia sus datos.
  *
@@ -53,8 +50,8 @@ export interface Product {
   code?: string;
   /** Solo pulseras: tipo de cierre. */
   fit?: Cierre;
-  /** Pulseras y collares: sección en la que aparecen. */
-  design?: Diseno | DisenoCollar;
+  /** Pulseras, collares y sets: sección en la que aparecen. */
+  design?: Diseno | DisenoCollar | DisenoSet;
   summary: string;
   description: string;
   price: number | null;
@@ -94,21 +91,6 @@ const muestra: Product[] = [
     images: [
       { src: rEnlace, alt: "Anillo fino en tono dorado con un eslabón de brillos", focus: "50% 38%" },
       { src: rEnlaceD, alt: "Detalle del eslabón del Anillo Enlace" },
-    ],
-  },
-  {
-    slug: "set-seda",
-    name: "Set Seda",
-    category: "sets",
-    summary: "Collar, aretes y anillo a juego.",
-    description:
-      "Tres piezas con el mismo motivo alargado: collar de barra, aretes pequeños y anillo. Un conjunto completo, también para regalar.",
-    price: null,
-    availability: "consultar",
-    badge: "Destacado",
-    images: [
-      { src: sSeda, alt: "Conjunto de collar, aretes y anillo en tono dorado sobre tela de satén marfil", focus: "50% 45%" },
-      { src: sSedaD, alt: "Detalle de los aretes y el colgante del Set Seda" },
     ],
   },
   {
@@ -185,20 +167,6 @@ const muestra: Product[] = [
     ],
   },
   {
-    slug: "set-rubor",
-    name: "Set Rubor",
-    category: "sets",
-    summary: "Aretes y anillo con acentos rosados.",
-    description:
-      "Aretes redondos y anillo con brillos en tonos rosa intenso. Color en su medida justa, a juego.",
-    price: null,
-    availability: "consultar",
-    images: [
-      { src: sRosa, alt: "Conjunto de aretes y anillo con brillos rosados en una caja blanca", focus: "70% 40%" },
-      { src: sRosaD, alt: "Detalle de los aretes y el anillo del Set Rubor" },
-    ],
-  },
-  {
     slug: "set-clavel",
     name: "Set Clavel",
     category: "especiales",
@@ -215,10 +183,14 @@ const muestra: Product[] = [
   },
 ];
 
-/** Collares y pulseras son piezas reales; el resto sigue siendo de muestra. */
-export const products: Product[] = [...collares, ...pulseras, ...muestra];
+/** Collares, pulseras y sets son piezas reales; el resto sigue siendo de muestra. */
+export const products: Product[] = [...collares, ...pulseras, ...sets, ...muestra];
 
-const nombresDiseno: Record<Diseno | DisenoCollar, string> = { ...disenos, ...disenosCollar };
+const nombresDiseno: Record<Diseno | DisenoCollar | DisenoSet, string> = {
+  ...disenos,
+  ...disenosCollar,
+  ...disenosSet,
+};
 
 export const designName = (product: Product) => product.design && nombresDiseno[product.design];
 

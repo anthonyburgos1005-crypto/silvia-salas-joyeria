@@ -6,8 +6,8 @@ import { formatPrice } from "@/lib/format";
 import { QuickAdd } from "./quick-add";
 
 /**
- * Pieza del catálogo, sin caja: la fotografía manda. Al pasar el cursor se
- * acerca, cambia al plano de detalle y descubre la descripción.
+ * Pieza del catálogo, sin caja: la fotografía manda y se muestra siempre
+ * completa, sin acercamientos. Al pasar el cursor se descubre la descripción.
  */
 export function ProductCard({
   product,
@@ -23,10 +23,10 @@ export function ProductCard({
   /** Para las piezas visibles al abrir la página. */
   eager?: boolean;
 }) {
-  const [main, detail] = product.images;
+  const [main] = product.images;
   return (
     <article className="group/joya relative">
-      <div className={`relative overflow-hidden bg-champagne ${aspect}`} data-cursor="Ver joya">
+      <div className={`relative overflow-hidden bg-champagne ${aspect}`}>
         <ViewTransition name={`joya-${product.slug}`} share="joya" default="none">
           <div className="absolute inset-0">
             <Image
@@ -35,21 +35,11 @@ export function ProductCard({
               fill
               loading={eager ? "eager" : "lazy"}
               sizes={sizes}
-              className="object-cover transition-transform duration-[1.6s] ease-seda group-hover/joya:scale-[1.04]"
+              className="object-cover"
               style={{ objectPosition: main.focus }}
             />
           </div>
         </ViewTransition>
-        {detail && (
-          <Image
-            src={detail.src}
-            alt=""
-            fill
-            sizes={sizes}
-            className="hidden object-cover opacity-0 transition-[opacity,transform] duration-[0.9s] ease-seda group-hover/joya:scale-[1.04] group-hover/joya:opacity-100 lg:block"
-            style={{ objectPosition: detail.focus }}
-          />
-        )}
         {product.badge && (
           <span className="absolute top-3 left-3 bg-white/90 px-2.5 py-1 text-xs">{product.badge}</span>
         )}

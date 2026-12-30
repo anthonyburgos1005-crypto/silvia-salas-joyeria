@@ -5,7 +5,7 @@ import { slugify } from "@/lib/format";
 /**
  * PULSERAS DE SILVIA SALAS
  * Una línea por pulsera: [código, nombre, cierre, diseño, descripción, precio?]
- *  - código: el número de la foto en public/pulseras (001.jpg y 001-detalle.jpg)
+ *  - código: el número de la foto en public/pulseras (001.jpg)
  *  - cierre: "regulable" (corredizo o con nudo) o "normal" (broche)
  *  - precio: número en soles; sin él se muestra «Precio a consultar»
  */
@@ -164,10 +164,7 @@ export const pulseras: Product[] = filas.map(([codigo, nombre, cierre, diseno, r
   price: precio ?? null,
   availability: "consultar",
   badge: destacadas.has(codigo) ? "Destacado" : undefined,
-  images: [
-    { src: foto(codigo, 1200, 1500), alt: `Pulsera ${nombre}. ${resumen}` },
-    { src: foto(`${codigo}-detalle`, 900, 1125), alt: `Detalle de la Pulsera ${nombre}` },
-  ],
+  images: [{ src: foto(codigo, 1200, 1500), alt: `Pulsera ${nombre}. ${resumen}` }],
 }));
 
 export interface CierrePagina {

@@ -2,7 +2,6 @@ import type { StaticImageData } from "next/image";
 import { site } from "./site";
 import aretes from "@/assets/photos/perfil.jpg";
 import anillos from "@/assets/photos/manos.jpg";
-import sets from "@/assets/photos/s-seda.jpg";
 import especiales from "@/assets/photos/e-flor-2.jpg";
 
 export type CategorySlug =
@@ -30,7 +29,7 @@ export const categories: Category[] = [
   {
     slug: "collares",
     name: "Collares",
-    intro: "Cadenas y dijes, ordenados por diseño para que encuentres el tuyo.",
+    intro: "Gargantillas, cadenas y dijes, ordenados por diseño para que encuentres el tuyo.",
     image: { src: `${site.basePath}/collares/137-detalle.jpg`, width: 900, height: 1125 },
     focus: "50% 85%",
     cut: "pera",
@@ -63,8 +62,8 @@ export const categories: Category[] = [
     slug: "sets",
     name: "Sets y conjuntos",
     intro: "Piezas elegidas para ir juntas, listas para regalar.",
-    image: sets,
-    focus: "70% 55%",
+    image: { src: `${site.basePath}/sets/152.jpg`, width: 1200, height: 1500 },
+    focus: "50% 72%",
     cut: "esmeralda",
   },
   {
