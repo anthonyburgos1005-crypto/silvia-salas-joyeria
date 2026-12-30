@@ -1,15 +1,8 @@
 import type { StaticImageData } from "next/image";
 import type { CategorySlug } from "./categories";
-import { pulseras, type Cierre, type Diseno } from "./pulseras";
+import { collares, disenosCollar, type DisenoCollar } from "./collares";
+import { disenos, pulseras, type Cierre, type Diseno } from "./pulseras";
 
-import cMedallon from "@/assets/photos/c-medallon.jpg";
-import cMedallonD from "@/assets/photos/c-medallon-detalle.jpg";
-import cCadena from "@/assets/photos/c-cadena.jpg";
-import cCadenaD from "@/assets/photos/c-cadena-detalle.jpg";
-import cLuz from "@/assets/photos/c-luz.jpg";
-import cLuzD from "@/assets/photos/c-luz-detalle.jpg";
-import cHombro from "@/assets/photos/c-hombro.jpg";
-import cHombroD from "@/assets/photos/c-hombro-detalle.jpg";
 import aArgolla from "@/assets/photos/a-argolla.jpg";
 import aArgolla2 from "@/assets/photos/a-argolla-2.jpg";
 import aGota from "@/assets/photos/a-gota.jpg";
@@ -34,7 +27,7 @@ import eFlor2 from "@/assets/photos/e-flor-2.jpg";
 /**
  * CATÁLOGO
  * -------------------------------------------------------------------------
- * Las pulseras reales están en pulseras.ts. Las piezas de este archivo son de
+ * Las joyas reales están en pulseras.ts y collares.ts. Las piezas de este archivo son de
  * MUESTRA (nombres, textos y fotos de ejemplo): sustitúyelas por las reales.
  * Para añadir una joya, copia un bloque y cambia sus datos.
  *
@@ -58,9 +51,10 @@ export interface Product {
   category: CategorySlug;
   /** Código de la foto, para identificar la pieza en la tienda. */
   code?: string;
-  /** Solo pulseras: tipo de cierre y diseño. */
+  /** Solo pulseras: tipo de cierre. */
   fit?: Cierre;
-  design?: Diseno;
+  /** Pulseras y collares: sección en la que aparecen. */
+  design?: Diseno | DisenoCollar;
   summary: string;
   description: string;
   price: number | null;
@@ -71,21 +65,6 @@ export interface Product {
 }
 
 const muestra: Product[] = [
-  {
-    slug: "collar-aurora",
-    name: "Collar Aurora",
-    category: "collares",
-    summary: "Tres cadenas y un medallón central.",
-    description:
-      "Una composición en capas lista para llevar: cadena fina, eslabones y un medallón que cae sobre el pecho. Combina con escotes abiertos y camisas.",
-    price: null,
-    availability: "consultar",
-    badge: "Destacado",
-    images: [
-      { src: cMedallon, alt: "Collar de tres cadenas en tono dorado con medallón redondo" },
-      { src: cMedallonD, alt: "Detalle del medallón del Collar Aurora" },
-    ],
-  },
   {
     slug: "aretes-lia",
     name: "Aretes Lía",
@@ -145,49 +124,6 @@ const muestra: Product[] = [
     images: [
       { src: eCorazon, alt: "Colgante de corazón facetado azul sobre tela clara", focus: "47% 50%" },
       { src: eCorazonD, alt: "Detalle de las facetas del Colgante Corazón" },
-    ],
-  },
-  {
-    slug: "collar-siena",
-    name: "Collar Siena",
-    category: "collares",
-    summary: "Cadena de eslabones con presencia.",
-    description:
-      "Eslabones entrelazados que se ajustan a la base del cuello. Da carácter a una camiseta blanca o a una chaqueta.",
-    price: null,
-    availability: "consultar",
-    images: [
-      { src: cCadena, alt: "Mujer con chaqueta marfil y cadena gruesa en tono dorado", focus: "50% 30%" },
-      { src: cCadenaD, alt: "Detalle de los eslabones del Collar Siena" },
-    ],
-  },
-  {
-    slug: "collar-noa",
-    name: "Collar Noa",
-    category: "collares",
-    summary: "Cadena plana que sigue la línea del cuello.",
-    description:
-      "Una cinta de luz, lisa y flexible. Su fuerza está en la sencillez: funciona de día y de noche.",
-    price: null,
-    availability: "consultar",
-    badge: "Nuevo",
-    images: [
-      { src: cLuz, alt: "Mujer con blazer negro y cadena plana en tono dorado" },
-      { src: cLuzD, alt: "Detalle de la cadena plana del Collar Noa" },
-    ],
-  },
-  {
-    slug: "collar-vera",
-    name: "Collar Vera",
-    category: "collares",
-    summary: "Dos hilos finos, uno de cuentas claras.",
-    description:
-      "Dos cadenas delicadas a distinta altura, con cuentas claras y un pequeño colgante. Ligero y fácil de combinar.",
-    price: null,
-    availability: "consultar",
-    images: [
-      { src: cHombro, alt: "Mujer con camisa blanca y collar doble de cuentas claras", focus: "70% 30%" },
-      { src: cHombroD, alt: "Detalle de las cuentas del Collar Vera" },
     ],
   },
   {
@@ -279,8 +215,12 @@ const muestra: Product[] = [
   },
 ];
 
-/** Las pulseras son piezas reales; el resto sigue siendo de muestra. */
-export const products: Product[] = [...pulseras, ...muestra];
+/** Collares y pulseras son piezas reales; el resto sigue siendo de muestra. */
+export const products: Product[] = [...collares, ...pulseras, ...muestra];
+
+const nombresDiseno: Record<Diseno | DisenoCollar, string> = { ...disenos, ...disenosCollar };
+
+export const designName = (product: Product) => product.design && nombresDiseno[product.design];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 

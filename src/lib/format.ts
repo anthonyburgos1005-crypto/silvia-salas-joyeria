@@ -22,3 +22,11 @@ export const normalize = (text: string) =>
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .trim();
+
+/** «Cadena Fígaro Ancha» → "cadena-figaro-ancha" */
+export const slugify = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-");

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 
 const WIDTHS = [96, 240, 360, 480, 750, 1080, 1440, 1920, 2560];
-const dirs = [join("out", "_next", "static", "media"), join("out", "pulseras")];
+const dirs = [join("out", "_next", "static", "media"), join("out", "pulseras"), join("out", "collares")];
 const photos = (
   await Promise.all(dirs.map(async (dir) => (await readdir(dir)).filter((name) => name.endsWith(".jpg")).map((name) => ({ dir, name }))))
 ).flat();

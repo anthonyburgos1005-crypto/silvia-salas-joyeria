@@ -8,10 +8,11 @@ import { SearchIcon } from "@/components/brand/icons";
 import { Headline } from "@/components/ui/reveal";
 import { categories, getCategory } from "@/data/categories";
 import { products } from "@/data/products";
-import { getCierre } from "@/data/pulseras";
+import { disenosCollar } from "@/data/collares";
+import { cierres, disenos, getCierre } from "@/data/pulseras";
 import { searchProducts } from "@/lib/search";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
-import { BraceletSections } from "./bracelet-sections";
+import { DesignSections } from "./design-sections";
 import { ProductGrid } from "./product-grid";
 
 const filters = [
@@ -93,7 +94,17 @@ export function Catalog() {
       </p>
 
       {slug === "pulseras" && visible.length > 0 ? (
-        <BraceletSections products={visible} active={cierre?.slug} />
+        <DesignSections
+          products={visible}
+          designs={disenos}
+          noun={["pulsera", "pulseras"]}
+          tabs={[
+            { href: "/coleccion/pulseras", label: "Todas", current: !cierre },
+            ...cierres.map((c) => ({ href: `/coleccion/pulseras/${c.slug}`, label: c.label, current: c === cierre })),
+          ]}
+        />
+      ) : slug === "collares" && visible.length > 0 ? (
+        <DesignSections products={visible} designs={disenosCollar} noun={["pieza", "piezas"]} />
       ) : visible.length === 0 ? (
         <div className="py-28">
           <p className="max-w-xl font-display text-3xl leading-snug">Ninguna pieza coincide con «{deferred}».</p>

@@ -1,13 +1,12 @@
 import { getCategory } from "@/data/categories";
-import { products, type Product } from "@/data/products";
-import { disenos } from "@/data/pulseras";
+import { designName, products, type Product } from "@/data/products";
 import { normalize } from "./format";
 
 const index = products.map((product) => ({
   product,
   title: normalize(`${product.name} ${getCategory(product.category)?.name}`),
   text: normalize(
-    [product.name, product.summary, product.description, getCategory(product.category)?.name, product.fit, product.design && disenos[product.design], product.code].join(" "),
+    [product.name, product.summary, product.description, getCategory(product.category)?.name, product.fit, designName(product), product.code].join(" "),
   ),
 }));
 

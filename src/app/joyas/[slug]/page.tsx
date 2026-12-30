@@ -7,8 +7,7 @@ import { ProductCard } from "@/components/catalog/product-card";
 import { PlusIcon } from "@/components/brand/icons";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getCategory } from "@/data/categories";
-import { getProduct, getRelated, products } from "@/data/products";
-import { disenos } from "@/data/pulseras";
+import { designName, getProduct, getRelated, products } from "@/data/products";
 import { site } from "@/data/site";
 import { availabilityLabel, formatPrice } from "@/lib/format";
 
@@ -54,6 +53,7 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
   if (!product) notFound();
   const category = getCategory(product.category);
   const { slug, name, images, variants, availability } = product;
+  const fitLabel = product.fit && (product.fit === "regulable" ? "Regulable" : "Con broche");
 
   return (
     <>
@@ -101,9 +101,9 @@ export default async function ProductPage({ params }: PageProps<"/joyas/[slug]">
               />
               {availabilityLabel[availability]}
             </p>
-            {product.fit && product.design && (
+            {product.design && (
               <p className="mt-1 text-[0.9375rem] text-tinta-suave">
-                {product.fit === "regulable" ? "Regulable" : "Con broche"}, {disenos[product.design].toLowerCase()}. Código {product.code}
+                {fitLabel ? `${fitLabel}, ${designName(product)?.toLowerCase()}` : designName(product)}. Código {product.code}
               </p>
             )}
             <p className="my-8 text-lg">{product.description}</p>

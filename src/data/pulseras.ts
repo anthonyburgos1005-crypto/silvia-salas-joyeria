@@ -1,5 +1,6 @@
 import type { Product } from "./products";
 import { site } from "./site";
+import { slugify } from "@/lib/format";
 
 /**
  * PULSERAS DE SILVIA SALAS
@@ -144,13 +145,6 @@ const cierreTexto: Record<Cierre, string> = {
 };
 
 const destacadas = new Set(["001", "005", "014", "054", "083", "094"]);
-
-const slugify = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-");
 
 const foto = (archivo: string, width: number, height: number) => ({
   src: `${site.basePath}/pulseras/${archivo}.jpg`,

@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import { site } from "./site";
-import collares from "@/assets/photos/luz-hombro.jpg";
 import aretes from "@/assets/photos/perfil.jpg";
 import anillos from "@/assets/photos/manos.jpg";
 import sets from "@/assets/photos/s-seda.jpg";
@@ -31,9 +30,9 @@ export const categories: Category[] = [
   {
     slug: "collares",
     name: "Collares",
-    intro: "Cadenas, colgantes y capas que enmarcan el rostro.",
-    image: collares,
-    focus: "32% 92%",
+    intro: "Cadenas y dijes, ordenados por diseño para que encuentres el tuyo.",
+    image: { src: `${site.basePath}/collares/137-detalle.jpg`, width: 900, height: 1125 },
+    focus: "50% 85%",
     cut: "pera",
   },
   {
