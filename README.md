@@ -44,5 +44,5 @@ Lo usan el SEO, el sitemap y los enlaces a joyas de los mensajes de WhatsApp.
 
 Cada cambio que llega a `main` se publica solo en GitHub Pages (`.github/workflows/publicar.yml`).
 
-Mientras el catálogo sea de muestra, la web pide a los buscadores que no la indexen. Cuando las joyas
-sean reales, borra la línea `NEXT_PUBLIC_PREVIEW` de ese archivo.
+La web está abierta a los buscadores. Las categorías sin joyas quedan fuera hasta que tengan alguna.
+Para ocultarla entera, añade `NEXT_PUBLIC_PREVIEW: "true"` a las variables de ese archivo.

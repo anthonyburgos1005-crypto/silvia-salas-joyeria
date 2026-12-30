@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { categories, getCategory } from "@/data/categories";
+import { hasProducts } from "@/data/products";
 import { site } from "@/data/site";
 
 export const dynamicParams = false;
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/coleccion/[catego
     title: category.name,
     description: `${category.name} de Silvia Salas Joyería. ${category.intro} Pedidos y asesoría por WhatsApp.`,
     alternates: { canonical: `${site.url}/coleccion/${category.slug}` },
+    ...(!hasProducts(category.slug) && { robots: { index: false } }),
   };
 }
 

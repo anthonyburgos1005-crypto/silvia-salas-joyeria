@@ -53,3 +53,7 @@ export const getRelated = (product: Product, count = 3) => {
     ...rest.filter((p) => p.category !== product.category && p.badge === "Destacado"),
   ].slice(0, count);
 };
+
+/** ¿Hay joyas en esta categoría o apartado? Los vacíos («Muy pronto») no se ofrecen a los buscadores. */
+export const hasProducts = (category: string, type?: string) =>
+  products.some((p) => p.category === category && (!type || p.type === type));
